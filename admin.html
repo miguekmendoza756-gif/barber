@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Joao JM Murillo - Administración</title>
+    <style>
+        :root {
+            --bg-main: #0b0b0c;
+            --bg-card: #161618;
+            --bg-input: #222225;
+            --gold: #d4af37;
+            --gold-hover: #b8952b;
+            --text-main: #f5f5f7;
+            --text-muted: #9a9aa1;
+            --green: #2ecc71;
+            --red: #e74c3c;
+            --border: #2c2c30;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            background-image: url('./joao-bg.png');
+            background-size: cover;
+            background-position: center 8%;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: var(--text-main);
+            padding-bottom: 85px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(180deg, #1a1a1d 0%, var(--bg-main) 100%);
+            padding: 20px 16px 14px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .brand h1 {
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        .brand p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 1.5px;
+        }
+
+        .stats-badge {
+            background: var(--bg-card);
+            border: 1px solid var(--gold);
+            padding: 6px 12px;
+            border-radius: 20px;
+            text-align: right;
+        }
+
+        .stats-badge span {
+            display: block;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+        }
+
+        .stats-badge strong {
+            color: var(--gold);
+            font-size: 0.95rem;
+        }
+
+        .header-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 4px;
+            flex: 0 0 auto;
+        }
+
+        .header-controls-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .booking-status {
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .booking-status.is-open {
+            color: var(--green);
+        }
+
+        .booking-status.is-closed {
+            color: var(--red);
+        }
+
+        .booking-toggle {
+            min-height: 36px;
+            padding: 7px 12px;
+            border: 1px solid currentColor;
+            border-radius: 20px;
+            background: var(--bg-card);
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .booking-toggle.is-open {
+            color: var(--red);
+        }
+
+        .booking-toggle.is-closed {
+            color: var(--green);
+        }
+
+        .admin-page-link {
+            display: inline-flex;
+            min-height: 36px;
+            align-items: center;
+            justify-content: center;
+            padding: 7px 10px;
+            border: 1px solid var(--gold);
+            border-radius: 20px;
+            background: var(--bg-card);
+            color: var(--gold);
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        @media (max-width: 480px) {
+            header {
+                flex-wrap: wrap;
+            }
+
+            .header-actions {
+                width: 100%;
+                align-items: flex-start;
+            }
+        }
+
+        /* Container */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-main);
+        }
+
+        .count-pill {
+            background: var(--bg-input);
+            color: var(--gold);
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--gold);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 12px;
+            transition: transform 0.2s ease;
+        }
+
+        .card.completed {
+            border-left-color: var(--green);
+            opacity: 0.85;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .client-name {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .service-tag {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.12);
+            color: var(--gold);
+            font-size: 0.78rem;
+            padding: 4px 8px;
+            border-radius: 6px;
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        .price-tag {
+            font-weight: bold;
+            color: var(--gold);
+            font-size: 1rem;
+        }
+
+        .datetime-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin: 10px 0 12px;
+        }
+
+        /* Buttons */
+        .actions {
+            display: flex;
+            gap: 8px;
+            border-top: 1px solid var(--border);
+            padding-top: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 8px 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .btn-edit {
+            background: var(--bg-input);
+            color: var(--text-main);
+        }
+
+        .btn-done {
+            background: var(--gold);
+            color: #000;
+        }
+
+        .btn-delete {
+            flex: 0.35;
+            background: rgba(231, 76, 60, 0.15);
+            color: var(--red);
+        }
+
+        .service-actions .btn-delete {
+            flex: 1;
+        }
+
+        /* Floating Action Button */
+        .fab {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--gold);
+            color: #000;
+            font-size: 28px;
+            font-weight: bold;
+            border: none;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+            cursor: pointer;
+            z-index: 20;
+        }
+
+        /* Bottom Navigation */
+        nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #121214;
+            border-top: 1px solid var(--border);
+            display: flex;
+            height: 65px;
+            z-index: 15;
+        }
+
+        nav button {
+            flex: 1;
+            min-width: 0;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        nav button span:last-child {
+            font-size: clamp(0.55rem, 2.4vw, 0.78rem);
+            text-align: center;
+        }
+
+        nav button.active {
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 50;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--bg-card);
+            border: 1px solid var(--gold);
+            border-radius: 14px;
+            width: 100%;
+            max-width: 420px;
+            padding: 20px;
+        }
+
+        .modal h2 {
+            color: var(--gold);
+            font-size: 1.1rem;
+            margin-bottom: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 0.95rem;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .view {
+            display: none;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        .statistics-controls {
+            display: grid;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .statistics-controls .form-group {
+            margin-bottom: 0;
+        }
+
+        .statistics-summary {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .statistics-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+        }
+
+        .statistics-card span {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-bottom: 6px;
+        }
+
+        .statistics-card strong {
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+
+        .statistics-note {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin: -8px 0 16px;
+        }
+
+        .daily-stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 8px;
+        }
+
+        .daily-stat-row span {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .daily-stat-row strong {
+            color: var(--gold);
+        }
+
+        .week-days {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .week-day {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 0.85rem;
+        }
+
+        .week-day input {
+            accent-color: var(--gold);
+        }
+
+        .whatsapp-link {
+            color: #87e0a7;
+            text-decoration: none;
+        }
+
+        .whatsapp-link:hover,
+        .whatsapp-link:focus-visible {
+            text-decoration: underline;
+        }
+
+        .booking-search {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .booking-search input {
+            flex: 1;
+            min-width: 0;
+            padding: 10px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 8px;
+            background: rgba(34, 34, 37, 0.72);
+            backdrop-filter: blur(5px);
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .booking-search input:focus {
+            border-color: var(--gold);
+            outline: 2px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .booking-search button {
+            flex: 0 0 auto;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="brand">
+            <h1>💈 Joao JM Murillo</h1>
+            <p>DIOS ES BUENO · BARBER STUDIO</p>
+        </div>
+        <div class="header-actions">
+            <div class="header-controls-row">
+                <div class="stats-badge">
+                    <span>Ingresos de hoy</span>
+                    <strong id="totalRevenue">$0.00</strong>
+                </div>
+                <button class="booking-toggle" id="bookingToggle" type="button" onclick="togglePublicBookings()"></button>
+                <a class="admin-page-link" href="./inicio/index.html">Página informativa</a>
+            </div>
+            <span class="booking-status" id="bookingStatus" role="status"></span>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="booking-search" id="bookingSearchBar">
+            <input type="search" id="bookingSearch" placeholder="Buscar cita por nombre o WhatsApp" aria-label="Buscar cita por nombre o WhatsApp" oninput="renderAll()" />
+            <button class="btn btn-edit" type="button" onclick="clearBookingSearch()">Limpiar</button>
+        </div>
+
+        <!-- VISTA 1: INICIO (CITAS PENDIENTES) -->
+        <section id="view-pending" class="view active">
+            <div class="section-title">
+                <span>✂️ Próximos Clientes (En cola)</span>
+                <span class="count-pill" id="pendingCount">0</span>
+            </div>
+            <div id="pendingList"></div>
+        </section>
+
+        <!-- VISTA 2: HISTORIAL (YA CORTADOS) -->
+        <section id="view-completed" class="view">
+            <div class="section-title">
+                <span>✅ Clientes Atendidos (Historial)</span>
+                <span class="count-pill" id="completedCount">0</span>
+            </div>
+            <div id="completedList"></div>
+        </section>
+
+        <!-- VISTA 3: CATÁLOGO DE SERVICIOS -->
+        <section id="view-services" class="view">
+            <div class="section-title">
+                <span>📋 Catálogo de Servicios</span>
+            </div>
+            <div id="servicesCatalog"></div>
+        </section>
+
+        <!-- ESTADÍSTICAS DE CORTES REALIZADOS -->
+        <section id="view-statistics" class="view">
+            <div class="section-title">
+                <span>📊 Estadísticas de cortes</span>
+            </div>
+            <div class="statistics-controls">
+                <div class="form-group">
+                    <label for="statisticsDate">Resultado por fecha de la cita</label>
+                    <input type="date" id="statisticsDate" onchange="renderStatistics()" />
+                </div>
+                <div class="form-group">
+                    <label for="statisticsMonth">Resumen del mes</label>
+                    <input type="month" id="statisticsMonth" onchange="renderStatistics()" />
+                </div>
+            </div>
+            <div class="statistics-summary">
+                <div class="statistics-card">
+                    <span>Ingresos del día</span>
+                    <strong id="dailyRevenue">$0.00</strong>
+                </div>
+                <div class="statistics-card">
+                    <span>Cortes del día</span>
+                    <strong id="dailyCuts">0</strong>
+                </div>
+                <div class="statistics-card">
+                    <span>Ingresos del mes</span>
+                    <strong id="monthlyRevenue">$0.00</strong>
+                </div>
+                <div class="statistics-card">
+                    <span>Cortes del mes</span>
+                    <strong id="monthlyCuts">0</strong>
+                </div>
+            </div>
+            <p class="statistics-note">Solo se cuentan los servicios marcados como realizados, agrupados por la fecha agendada.</p>
+            <div class="section-title">
+                <span>📅 Resultado por día del mes</span>
+            </div>
+            <div id="monthlyBreakdown"></div>
+        </section>
+
+        <section id="view-schedule" class="view">
+            <div class="section-title">
+                <span>🕒 Horario de atención</span>
+            </div>
+            <p class="statistics-note">Los clientes podrán elegir solo horarios disponibles dentro de estos días y horas.</p>
+            <div class="statistics-controls">
+                <div class="form-group">
+                    <label>Días disponibles</label>
+                    <div class="week-days">
+                        <label class="week-day"><input type="checkbox" name="openDay" value="1" /> Lun</label>
+                        <label class="week-day"><input type="checkbox" name="openDay" value="2" /> Mar</label>
+                        <label class="week-day"><input type="checkbox" name="openDay" value="3" /> Mié</label>
+                        <label class="week-day"><input type="checkbox" name="openDay" value="4" /> Jue</label>
+                        <label class="week-day"><input type="checkbox" name="openDay" value="5" /> Vie</label>
+                        <label class="week-day"><input type="checkbox" name="openDay" value="6" /> Sáb</label>
+                        <label class="week-day"><input type="checkbox" name="openDay" value="0" /> Dom</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="scheduleOpenTime">Abre a las</label>
+                    <input type="time" id="scheduleOpenTime" required />
+                </div>
+                <div class="form-group">
+                    <label for="scheduleCloseTime">Cierra a las</label>
+                    <input type="time" id="scheduleCloseTime" required />
+                </div>
+                <div class="form-group">
+                    <label for="scheduleInterval">Intervalo entre horas disponibles (minutos)</label>
+                    <input type="number" id="scheduleInterval" min="5" max="120" step="5" required />
+                </div>
+                <button class="btn btn-done" onclick="saveSchedule()">Guardar horario</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Botón Flotante para Nueva Cita -->
+    <button class="fab" id="mainFab" onclick="handleFabClick()" title="Agendar cita" aria-label="Agendar cita">+</button>
+
+    <!-- Navegación Inferior -->
+    <nav>
+        <button class="active" onclick="switchTab('pending', this)">
+            <span>📅</span>
+            <span>Inicio / Agenda</span>
+        </button>
+        <button onclick="switchTab('completed', this)">
+            <span>✅</span>
+            <span>Ya Cortados</span>
+        </button>
+        <button onclick="switchTab('services', this)">
+            <span>💈</span>
+            <span>Servicios</span>
+        </button>
+        <button onclick="switchTab('statistics', this)">
+            <span>📊</span>
+            <span>Estadísticas</span>
+        </button>
+        <button onclick="switchTab('schedule', this)">
+            <span>🕒</span>
+            <span>Horario</span>
+        </button>
+    </nav>
+
+    <!-- Modal para Crear / Editar Cita -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal">
+            <h2 id="modalTitle">Nueva Cita</h2>
+            <input type="hidden" id="editId" />
+
+            <div class="form-group">
+                <label>Nombre del Cliente</label>
+                <input type="text" id="clientName" placeholder="Ej. Luis Enrique" required />
+            </div>
+
+            <div class="form-group">
+                <label for="clientWhatsApp">WhatsApp del cliente</label>
+                <input type="tel" id="clientWhatsApp" placeholder="Ej. +1 555 123 4567" />
+            </div>
+
+            <div class="form-group">
+                <label>Servicio de cada persona</label>
+                <div id="bookingPeopleServices"></div>
+                <button class="btn btn-edit" type="button" onclick="addBookingPerson()">+ Agregar persona</button>
+            </div>
+
+            <div class="form-group">
+                <label for="bookingDuration">Duración (minutos)</label>
+                <input type="number" id="bookingDuration" min="1" step="1" required />
+            </div>
+
+            <div class="form-group">
+                <label>Fecha</label>
+                <input type="date" id="bookingDate" required />
+            </div>
+
+            <div class="form-group">
+                <label>Hora</label>
+                <input type="time" id="bookingTime" required />
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-edit" onclick="closeModal()">Cancelar</button>
+                <button class="btn btn-done" onclick="saveBooking()">Guardar Cita</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="serviceModal">
+        <div class="modal">
+            <h2 id="serviceModalTitle">Agregar servicio</h2>
+            <input type="hidden" id="serviceEditId" />
+
+            <div class="form-group">
+                <label for="serviceName">Nombre del servicio</label>
+                <input type="text" id="serviceName" maxlength="100" required />
+            </div>
+
+            <div class="form-group">
+                <label for="serviceDuration">Duración (minutos)</label>
+                <input type="number" id="serviceDuration" min="1" step="1" required />
+            </div>
+
+            <div class="form-group">
+                <label for="servicePrice">Precio ($)</label>
+                <input type="number" id="servicePrice" min="0" step="0.01" required />
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-edit" onclick="closeServiceModal()">Cancelar</button>
+                <button class="btn btn-done" id="serviceSaveButton" onclick="saveService()">Agregar servicio</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./services.js"></script>
+    <script>
+        let SERVICES = window.BarberServices.load();
+        let schedule = window.BarberServices.loadSchedule();
+        let publicBookingsEnabled = window.BarberServices.loadBookingEnabled();
+
+        let bookings = JSON.parse(localStorage.getItem('barber_bookings')) || [];
+        bookings.forEach(booking => delete booking.completionDate);
+        function saveData() {
+            localStorage.setItem('barber_bookings', JSON.stringify(bookings));
+            renderAll();
+        }
+        function getActiveServices() {
+            return SERVICES.filter(service => service.active !== false);
+        }
+        function getService(id) {
+            return SERVICES.find(s => s.id === Number(id)) || getActiveServices()[0];
+        }
+        function getBookingQuantity(booking) {
+            return Number(booking.quantity)
+                || (Array.isArray(booking.services) && booking.services.length)
+                || 1;
+        }
+        function getBookingServices(booking) {
+            if (Array.isArray(booking.services) && booking.services.length) {
+                return booking.services.map(item => {
+                    const service = getService(item.serviceId);
+                    return {
+                        serviceId: Number(item.serviceId),
+                        serviceName: item.serviceName || service.name,
+                        unitPrice: Number.isFinite(item.unitPrice) ? item.unitPrice : service.price,
+                        durationMinutes: Number(item.durationMinutes) || parseInt(service.duration, 10)
+                    };
+                });
+            }
+            const service = getService(booking.serviceId);
+            return Array.from({length: getBookingQuantity(booking)}, () => ({
+                serviceId: service.id,
+                serviceName: booking.serviceName || service.name,
+                unitPrice: service.price,
+                durationMinutes: parseInt(service.duration, 10)
+            }));
+        }
+        function getBookingServiceSummary(booking) {
+            const counts = new Map();
+            getBookingServices(booking).forEach(service => {
+                counts.set(service.serviceName, (counts.get(service.serviceName) || 0) + 1);
+            });
+            return [...counts.entries()]
+                .map(([name, count]) => `${escapeHtml(name)}${count > 1 ? ` ×${count}` : ''}`)
+                .join(' · ');
+        }
+        function getBookingTotal(booking) {
+            return Number.isFinite(booking.total)
+                ? booking.total
+                : getBookingServices(booking).reduce((total, service) => total + service.unitPrice, 0);
+        }
+        function escapeHtml(value) {
+            return String(value).replace(/[&<>"']/g, character => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            })[character]);
+        }
+        function renderWhatsAppContact(phone) {
+            const value = String(phone).trim();
+            let digits = value.replace(/\D/g, '');
+            if (!value.startsWith('+') && digits.length === 10 && digits.startsWith('09')) {
+                digits = `593${digits.slice(1)}`;
+            }
+            return `<a class="whatsapp-link" href="https://wa.me/${digits}" target="_blank" rel="noopener noreferrer">📱 WhatsApp: ${escapeHtml(value)}</a>`;
+        }
+        function getBookingDuration(booking) {
+            return Number(booking.durationMinutes)
+                || getBookingServices(booking).reduce((total, service) => total + service.durationMinutes, 0);
+        }
+        function updateDurationForService() {
+            const selectedIds = [...document.querySelectorAll('.person-service-select')]
+                .map(select => Number(select.value));
+            const duration = selectedIds.reduce((total, id) =>
+                total + parseInt(getService(id).duration, 10), 0);
+            document.getElementById('bookingDuration').value = duration;
+        }
+        function renderBookingPeopleServices(serviceIds) {
+            const container = document.getElementById('bookingPeopleServices');
+            const activeServices = getActiveServices();
+            const ids = serviceIds.length ? serviceIds.slice(0, 3) : [activeServices[0].id];
+            const selectableServices = SERVICES.filter(service =>
+                service.active !== false || ids.includes(service.id)
+            );
+            container.innerHTML = ids.map((id, index) => {
+                const selectedId = selectableServices.some(service => service.id === id) ? id : activeServices[0].id;
+                return `<div class="form-group">
+                    <label for="bookingPersonService${index}">Persona ${index + 1}</label>
+                    <select class="person-service-select" id="bookingPersonService${index}" onchange="updateDurationForService()">
+                        ${selectableServices.map(service => `<option value="${service.id}" ${service.id === selectedId ? 'selected' : ''}>${escapeHtml(service.name)} · $${service.price}${service.active === false ? ' · Ya no disponible' : ''}</option>`).join('')}
+                    </select>
+                    ${ids.length > 1 ? `<button class="btn btn-edit" type="button" onclick="removeBookingPerson(${index})">Quitar persona</button>` : ''}
+                </div>`;
+            }).join('');
+        }
+        function addBookingPerson() {
+            const serviceIds = [...document.querySelectorAll('.person-service-select')]
+                .map(select => Number(select.value));
+            const activeServices = getActiveServices();
+            if (serviceIds.length >= 3 || !activeServices.length) return;
+            serviceIds.push(activeServices.some(service => service.id === serviceIds[0])
+                ? serviceIds[0]
+                : activeServices[0].id);
+            renderBookingPeopleServices(serviceIds);
+            updateDurationForService();
+        }
+        function removeBookingPerson(index) {
+            const serviceIds = [...document.querySelectorAll('.person-service-select')]
+                .map(select => Number(select.value));
+            if (serviceIds.length <= 1) return;
+            serviceIds.splice(index, 1);
+            renderBookingPeopleServices(serviceIds);
+            updateDurationForService();
+        }
+        function formatTime12(time24) {
+            const [h, m] = time24.split(':');
+            const hour = parseInt(h, 10);
+            const ampm = hour >= 12 ? 'PM' : 'AM';
+            const hour12 = hour % 12 || 12;
+            return `${hour12}:${m} ${ampm}`;
+        }
+        function getLocalDateString(date = new Date()) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+        function renderDailyRevenue() {
+            const today = getLocalDateString();
+            const total = bookings
+                .filter(b => b.status === 'completed' && b.date === today)
+                .reduce((sum, b) => sum + getBookingTotal(b), 0);
+            document.getElementById('totalRevenue').textContent = `$${total.toFixed(2)}`;
+        }
+        function normalizeSearchText(value) {
+            return String(value || '').trim().toLocaleLowerCase()
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        }
+        function matchesBookingSearch(booking, searchText, phoneDigits) {
+            if (!searchText) return true;
+            const nameMatches = normalizeSearchText(booking.client).includes(searchText);
+            const phone = String(booking.whatsapp || '').replace(/\D/g, '');
+            return nameMatches || (phoneDigits.length > 0 && phone.includes(phoneDigits));
+        }
+        function clearBookingSearch() {
+            document.getElementById('bookingSearch').value = '';
+            renderAll();
+            document.getElementById('bookingSearch').focus();
+        }
+        function renderAll() {
+            // Ordenar por fecha y hora más próxima
+            bookings.sort((a, b) =>
+                `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`)
+            );
+            const searchInput = document.getElementById('bookingSearch');
+            const searchText = normalizeSearchText(searchInput.value);
+            const phoneDigits = searchInput.value.replace(/\D/g, '');
+            const pending = bookings.filter(b => b.status === 'pending')
+                .filter(b => matchesBookingSearch(b, searchText, phoneDigits));
+            const completed = bookings.filter(b => b.status === 'completed')
+                .filter(b => matchesBookingSearch(b, searchText, phoneDigits));
+            document.getElementById('pendingCount').textContent = pending.length;
+            document.getElementById('completedCount').textContent = completed.length;
+            renderDailyRevenue();
+            // Renderizar Pendientes (Inicio)
+            const pendingContainer = document.getElementById('pendingList');
+            if (pending.length === 0) {
+                pendingContainer.innerHTML = searchText
+                    ? `<div class="empty-state">No se encontraron citas pendientes para “${escapeHtml(searchInput.value.trim())}”.</div>`
+                    : `<div class="empty-state">No hay clientes pendientes.<br>Toca el botón <b>+</b> para agendar uno nuevo.</div>`;
+            } else {
+                pendingContainer.innerHTML = pending.map(b => {
+                    const quantity = getBookingQuantity(b);
+                    return `<div class="card"> <div class="card-header"> <div> <div class="client-name">${escapeHtml(b.client)}</div> <div class="service-tag">${getBookingServiceSummary(b)} · ${quantity} ${quantity === 1 ? 'persona' : 'personas'}</div> </div> <div class="price-tag">$${getBookingTotal(b).toFixed(2)}</div> </div> <div class="datetime-row"> <span>📅 ${escapeHtml(b.date)}</span> <span>⏰ ${formatTime12(b.time)} (${getBookingDuration(b)} min)</span> </div> ${b.whatsapp ? `<div class="datetime-row">${renderWhatsAppContact(b.whatsapp)}</div>` : ''} <div class="actions"> <button class="btn btn-edit" onclick="openModal(${b.id})">✏️ Editar cita</button> <button class="btn btn-done" onclick="markCompleted(${b.id})">✅ Ya se cortó</button> <button class="btn btn-delete" onclick="deleteBooking(${b.id})">🗑️</button> </div> </div>`;
+                }).join('');
+            }
+            // Renderizar Completados (Historial)
+            const completedContainer = document.getElementById('completedList');
+            if (completed.length === 0) {
+                completedContainer.innerHTML = searchText
+                    ? `<div class="empty-state">No se encontraron citas atendidas para “${escapeHtml(searchInput.value.trim())}”.</div>`
+                    : `<div class="empty-state">Aún no hay cortes finalizados en el historial.</div>`;
+            } else {
+                completedContainer.innerHTML = completed.slice().reverse().map(b => {
+                    const quantity = getBookingQuantity(b);
+                    return `<div class="card completed"> <div class="card-header"> <div> <div class="client-name">${escapeHtml(b.client)}</div> <div class="service-tag">${getBookingServiceSummary(b)} · ${quantity} ${quantity === 1 ? 'persona' : 'personas'}</div> </div> <div class="price-tag">+$${getBookingTotal(b).toFixed(2)}</div> </div> <div class="datetime-row"> <span>📅 Fecha de cita: ${escapeHtml(b.date)}</span> <span>⏰ ${formatTime12(b.time)} (${getBookingDuration(b)} min)</span> </div> ${b.whatsapp ? `<div class="datetime-row">${renderWhatsAppContact(b.whatsapp)}</div>` : ''} <div class="actions"> <button class="btn btn-edit" onclick="restorePending(${b.id})">↩️ Devolver a cola</button> <button class="btn btn-delete" onclick="deleteBooking(${b.id})">🗑️</button> </div> </div>`;
+                }).join('');
+            }
+            // Renderizar Catálogo
+            document.getElementById('servicesCatalog').innerHTML = getActiveServices().map(s => `<div class="card"> <div class="card-header"> <div> <div class="client-name">${escapeHtml(s.name)}</div> <div class="datetime-row" style="margin:4px 0 0;">⏱️ Duración: ${escapeHtml(s.duration)}</div> </div> <div class="price-tag">$${s.price}</div> </div> <div class="actions service-actions"><button class="btn btn-edit" onclick="openServiceModal(${s.id})">✏️ Editar servicio</button><button class="btn btn-delete" onclick="deleteService(${s.id})">🗑️ Borrar</button></div> </div>`).join('');
+            renderStatistics();
+        }
+        function renderStatistics() {
+            const dateInput = document.getElementById('statisticsDate');
+            const monthInput = document.getElementById('statisticsMonth');
+            if (!dateInput.value) dateInput.value = getLocalDateString();
+            if (!monthInput.value) monthInput.value = dateInput.value.slice(0, 7);
+
+            const completed = bookings.filter(b => b.status === 'completed');
+            const dailyBookings = completed.filter(b => b.date === dateInput.value);
+            const monthlyBookings = completed.filter(b => b.date.startsWith(monthInput.value));
+            const dailyRevenue = dailyBookings.reduce((sum, b) => sum + getBookingTotal(b), 0);
+            const monthlyRevenue = monthlyBookings.reduce((sum, b) => sum + getBookingTotal(b), 0);
+
+            document.getElementById('dailyRevenue').textContent = `$${dailyRevenue.toFixed(2)}`;
+            document.getElementById('dailyCuts').textContent = dailyBookings.reduce((sum, booking) => sum + getBookingQuantity(booking), 0);
+            document.getElementById('monthlyRevenue').textContent = `$${monthlyRevenue.toFixed(2)}`;
+            document.getElementById('monthlyCuts').textContent = monthlyBookings.reduce((sum, booking) => sum + getBookingQuantity(booking), 0);
+
+            const dailyTotals = monthlyBookings.reduce((totals, booking) => {
+                const day = booking.date;
+                if (!totals[day]) totals[day] = {cuts: 0, revenue: 0};
+                totals[day].cuts += getBookingQuantity(booking);
+                totals[day].revenue += getBookingTotal(booking);
+                return totals;
+            }, {});
+            const days = Object.keys(dailyTotals).sort();
+            const breakdown = document.getElementById('monthlyBreakdown');
+            breakdown.innerHTML = days.length
+                ? days.map(day => {
+                    const stats = dailyTotals[day];
+                    const formattedDay = new Date(`${day}T00:00:00`).toLocaleDateString('es', {
+                        day: 'numeric',
+                        month: 'long'
+                    });
+                    return `<div class="daily-stat-row"><span>${formattedDay} · ${stats.cuts} ${stats.cuts === 1 ? 'corte' : 'cortes'}</span><strong>$${stats.revenue.toFixed(2)}</strong></div>`;
+                }).join('')
+                : '<div class="empty-state">Todavía no hay cortes realizados en este mes.</div>';
+        }
+        function switchTab(tab, btn) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+            document.getElementById(`view-${tab}`).classList.add('active');
+            document.getElementById('bookingSearchBar').hidden = !['pending', 'completed'].includes(tab);
+            btn.classList.add('active');
+            const fab = document.getElementById('mainFab');
+            fab.title = tab === 'services' ? 'Agregar servicio' : 'Agendar cita';
+            fab.setAttribute('aria-label', fab.title);
+        }
+        function handleFabClick() {
+            if (document.getElementById('view-services').classList.contains('active')) {
+                openServiceModal();
+            } else {
+                openModal();
+            }
+        }
+        function openModal(id = null) {
+            if (id) {
+                const b = bookings.find(item => item.id === id);
+                if (!b) {
+                    alert('No se encontró la cita que quieres editar. Actualiza la página e inténtalo otra vez.');
+                    return;
+                }
+                document.getElementById('modalTitle').textContent = 'Editar Cita';
+                document.getElementById('editId').value = b.id;
+                document.getElementById('clientName').value = b.client;
+                document.getElementById('clientWhatsApp').value = b.whatsapp || '';
+                renderBookingPeopleServices(getBookingServices(b).map(service => service.serviceId));
+                document.getElementById('bookingDuration').value = getBookingDuration(b);
+                document.getElementById('bookingDate').value = b.date;
+                document.getElementById('bookingTime').value = b.time;
+            } else {
+                document.getElementById('modalTitle').textContent = 'Agendar Nuevo Cliente';
+                document.getElementById('editId').value = '';
+                document.getElementById('clientName').value = '';
+                document.getElementById('clientWhatsApp').value = '';
+                renderBookingPeopleServices([getActiveServices()[0].id]);
+                updateDurationForService();
+                document.getElementById('bookingDate').value = new Date().toISOString().split('T')[0];
+                document.getElementById('bookingTime').value = '12:00';
+            }
+            document.getElementById('bookingModal').classList.add('open');
+        }
+        function closeModal() {
+            document.getElementById('bookingModal').classList.remove('open');
+        }
+        function openServiceModal(id = null) {
+            const isEditing = id !== null;
+            const service = isEditing
+                ? SERVICES.find(item => item.id === Number(id) && item.active !== false)
+                : null;
+            if (isEditing && !service) {
+                alert('No se encontró el servicio que quieres editar. Actualiza la página e inténtalo de nuevo.');
+                return;
+            }
+            document.getElementById('serviceModalTitle').textContent = isEditing ? 'Editar servicio' : 'Agregar servicio';
+            document.getElementById('serviceSaveButton').textContent = isEditing ? 'Guardar cambios' : 'Agregar servicio';
+            document.getElementById('serviceEditId').value = isEditing ? service.id : '';
+            document.getElementById('serviceName').value = service ? service.name : '';
+            document.getElementById('serviceDuration').value = service ? parseInt(service.duration, 10) : 30;
+            document.getElementById('servicePrice').value = service ? service.price : 0;
+            document.getElementById('serviceModal').classList.add('open');
+        }
+        function closeServiceModal() {
+            document.getElementById('serviceModal').classList.remove('open');
+        }
+        function deleteService(id) {
+            const service = SERVICES.find(item => item.id === Number(id) && item.active !== false);
+            if (!service) {
+                alert('No se encontró el servicio que quieres borrar. Actualiza la página e inténtalo de nuevo.');
+                return;
+            }
+            if (getActiveServices().length === 1) {
+                alert('Debe quedar al menos un servicio en el catálogo.');
+                return;
+            }
+            if (!confirm(`¿Borrar "${service.name}" del catálogo? Las citas existentes conservarán sus datos.`)) return;
+
+            const updatedServices = SERVICES.map(item => item.id === service.id
+                ? {...item, active: false}
+                : item
+            );
+            try {
+                window.BarberServices.save(updatedServices);
+            } catch (error) {
+                console.error('No se pudo borrar el servicio.', error);
+                alert('No se pudo borrar el servicio. Revisa el almacenamiento del navegador e inténtalo de nuevo.');
+                return;
+            }
+            SERVICES = updatedServices;
+            renderAll();
+        }
+        function renderSchedule() {
+            document.querySelectorAll('input[name="openDay"]').forEach(input => {
+                input.checked = schedule.openDays.includes(Number(input.value));
+            });
+            document.getElementById('scheduleOpenTime').value = schedule.openTime;
+            document.getElementById('scheduleCloseTime').value = schedule.closeTime;
+            document.getElementById('scheduleInterval').value = schedule.slotMinutes;
+        }
+        function renderBookingToggle() {
+            const button = document.getElementById('bookingToggle');
+            const status = document.getElementById('bookingStatus');
+            button.textContent = publicBookingsEnabled ? 'Cerrar reservas' : 'Abrir reservas';
+            button.classList.toggle('is-open', publicBookingsEnabled);
+            button.classList.toggle('is-closed', !publicBookingsEnabled);
+            status.textContent = publicBookingsEnabled ? 'Reservas abiertas' : 'Reservas cerradas';
+            status.classList.toggle('is-open', publicBookingsEnabled);
+            status.classList.toggle('is-closed', !publicBookingsEnabled);
+        }
+        function togglePublicBookings() {
+            const nextStatus = !publicBookingsEnabled;
+            try {
+                window.BarberServices.saveBookingEnabled(nextStatus);
+            } catch (error) {
+                console.error('No se pudo actualizar el estado de las reservas.', error);
+                alert('No se pudo cambiar el estado de las reservas. Revisa el almacenamiento del navegador e inténtalo de nuevo.');
+                return;
+            }
+            publicBookingsEnabled = nextStatus;
+            renderBookingToggle();
+        }
+        function saveSchedule() {
+            const updatedSchedule = {
+                openDays: [...document.querySelectorAll('input[name="openDay"]:checked')]
+                    .map(input => Number(input.value)),
+                openTime: document.getElementById('scheduleOpenTime').value,
+                closeTime: document.getElementById('scheduleCloseTime').value,
+                slotMinutes: Number(document.getElementById('scheduleInterval').value)
+            };
+            if (!updatedSchedule.openDays.length || !updatedSchedule.openTime || !updatedSchedule.closeTime
+                || updatedSchedule.openTime >= updatedSchedule.closeTime
+                || !Number.isInteger(updatedSchedule.slotMinutes)
+                || updatedSchedule.slotMinutes < 5 || updatedSchedule.slotMinutes > 120) {
+                alert('Elige al menos un día, un horario válido y un intervalo entre 5 y 120 minutos.');
+                return;
+            }
+            try {
+                window.BarberServices.saveSchedule(updatedSchedule);
+            } catch (error) {
+                console.error('No se pudo guardar el horario de atención.', error);
+                alert('No se pudo guardar el horario. Revisa el almacenamiento del navegador e inténtalo de nuevo.');
+                return;
+            }
+            schedule = updatedSchedule;
+            alert('Horario actualizado. Ya está disponible para las citas.');
+        }
+        function saveService() {
+            const idValue = document.getElementById('serviceEditId').value;
+            const id = idValue === '' ? null : Number(idValue);
+            const name = document.getElementById('serviceName').value.trim();
+            const duration = Number(document.getElementById('serviceDuration').value);
+            const price = Number(document.getElementById('servicePrice').value);
+
+            if (!name || !Number.isInteger(duration) || duration < 1 || !Number.isFinite(price) || price < 0) {
+                alert('Ingresa un nombre, una duración válida y un precio igual o mayor a cero.');
+                return;
+            }
+
+            let updatedServices;
+            if (id === null) {
+                const nextId = Math.max(0, ...SERVICES.map(service => service.id)) + 1;
+                updatedServices = [...SERVICES, {id: nextId, name, duration: `${duration} min`, price, active: true}];
+            } else {
+                const index = SERVICES.findIndex(service => service.id === id);
+                if (index === -1) {
+                    alert('No se encontró el servicio que quieres editar. Actualiza la página e inténtalo de nuevo.');
+                    return;
+                }
+                updatedServices = SERVICES.map(service => service.id === id
+                    ? {...service, name, duration: `${duration} min`, price}
+                    : service
+                );
+            }
+            try {
+                window.BarberServices.save(updatedServices);
+            } catch (error) {
+                console.error('No se pudieron guardar los cambios del catálogo.', error);
+                alert('No se pudieron guardar los cambios. Revisa el almacenamiento del navegador e inténtalo de nuevo.');
+                return;
+            }
+            SERVICES = updatedServices;
+            closeServiceModal();
+            renderAll();
+        }
+        function saveBooking() {
+            const id = document.getElementById('editId').value;
+            const client = document.getElementById('clientName').value.trim();
+            const whatsapp = document.getElementById('clientWhatsApp').value.trim();
+            const serviceIds = [...document.querySelectorAll('.person-service-select')]
+                .map(select => Number(select.value));
+            const serviceItems = serviceIds.map(serviceId => getService(serviceId));
+            const quantity = serviceItems.length;
+            const durationMinutes = Number(document.getElementById('bookingDuration').value);
+            const date = document.getElementById('bookingDate').value;
+            const time = document.getElementById('bookingTime').value;
+            if (!id && serviceItems.some(service => service.active === false)) {
+                alert('Uno de los servicios ya no está disponible para nuevas citas. Selecciona otro servicio.');
+                renderBookingPeopleServices(serviceItems
+                    .filter(service => service.active !== false)
+                    .map(service => service.id));
+                updateDurationForService();
+                return;
+            }
+            if (!client || !date || !time || !Number.isInteger(quantity) || quantity < 1 || quantity > 3
+                || serviceItems.some(service => !service)
+                || !Number.isInteger(durationMinutes) || durationMinutes < 1) {
+                alert('Completa todos los campos y usa una duración válida.');
+                return;
+            }
+            const services = serviceItems.map(service => ({
+                serviceId: service.id,
+                serviceName: service.name,
+                unitPrice: service.price,
+                durationMinutes: parseInt(service.duration, 10)
+            }));
+            const bookingDetails = {
+                client,
+                whatsapp,
+                serviceId: services[0].serviceId,
+                serviceName: services.map(service => service.serviceName).join(' + '),
+                services,
+                quantity,
+                total: services.reduce((sum, service) => sum + service.unitPrice, 0),
+                durationMinutes,
+                date,
+                time
+            };
+            if (id) {
+                const index = bookings.findIndex(b => b.id === Number(id));
+                if (index === -1) {
+                    alert('No se encontró la cita que quieres editar. Actualiza la página e inténtalo otra vez.');
+                    return;
+                }
+                bookings[index] = {...bookings[index], ...bookingDetails};
+            } else {
+                bookings.push({
+                    id: Date.now(),
+                    ...bookingDetails,
+                    status: 'pending'
+                });
+            }
+            closeModal();
+            saveData();
+        }
+        function markCompleted(id) {
+            const index = bookings.findIndex(b => b.id === id);
+            if (index !== -1) {
+                bookings[index].status = 'completed';
+                saveData();
+            }
+        }
+        function restorePending(id) {
+            const index = bookings.findIndex(b => b.id === id);
+            if (index !== -1) {
+                bookings[index].status = 'pending';
+                saveData();
+            }
+        }
+        function deleteBooking(id) {
+            if (confirm('¿Eliminar este registro?')) {
+                bookings = bookings.filter(b => b.id !== id);
+                saveData();
+            }
+        }
+        window.addEventListener('storage', event => {
+            if (event.key === 'barber_bookings' && event.newValue !== null) {
+                bookings = JSON.parse(event.newValue);
+                renderAll();
+            } else if (event.key === window.BarberServices.STORAGE_KEY) {
+                SERVICES = window.BarberServices.load();
+                renderAll();
+            } else if (event.key === window.BarberServices.SCHEDULE_STORAGE_KEY) {
+                schedule = window.BarberServices.loadSchedule();
+                renderSchedule();
+            } else if (event.key === window.BarberServices.BOOKING_ENABLED_STORAGE_KEY) {
+                publicBookingsEnabled = window.BarberServices.loadBookingEnabled();
+                renderBookingToggle();
+            }
+        });
+        renderSchedule();
+        renderBookingToggle();
+        renderAll();
+        setInterval(renderDailyRevenue, 60_000);
+    </script>
+</body>
+</html>
