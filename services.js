@@ -2,6 +2,7 @@
     const STORAGE_KEY = 'barber_services';
     const SCHEDULE_STORAGE_KEY = 'barber_schedule';
     const BOOKING_ENABLED_STORAGE_KEY = 'barber_booking_enabled';
+    const ADMIN_ACCESS_HASH_STORAGE_KEY = 'barber_admin_access_hash';
     const DEFAULT_SCHEDULE = {
         openDays: [1, 2, 3, 4, 5, 6],
         openTime: '09:00',
@@ -104,15 +105,45 @@
         localStorage.setItem(BOOKING_ENABLED_STORAGE_KEY, String(enabled));
     }
 
+    function hasAdminAccessKey() {
+        return localStorage.getItem(ADMIN_ACCESS_HASH_STORAGE_KEY) !== null;
+    }
+
+    async function hashAdminAccessKey(password) {
+        if (!window.crypto || !window.crypto.subtle || typeof TextEncoder === 'undefined') {
+            throw new Error('Este navegador no permite verificar la clave de acceso.');
+        }
+        const digest = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(password));
+        return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function saveAdminAccessKey(password) {
+        if (typeof password !== 'string' || password.trim().length < 6) {
+            throw new Error('La clave debe tener al menos 6 caracteres.');
+        }
+        const hash = await hashAdminAccessKey(password.trim());
+        localStorage.setItem(ADMIN_ACCESS_HASH_STORAGE_KEY, hash);
+    }
+
+    async function verifyAdminAccessKey(password) {
+        if (typeof password !== 'string' || !hasAdminAccessKey()) return false;
+        const hash = await hashAdminAccessKey(password.trim());
+        return hash === localStorage.getItem(ADMIN_ACCESS_HASH_STORAGE_KEY);
+    }
+
     window.BarberServices = {
         STORAGE_KEY,
         SCHEDULE_STORAGE_KEY,
         BOOKING_ENABLED_STORAGE_KEY,
+        ADMIN_ACCESS_HASH_STORAGE_KEY,
         load,
         save,
         loadSchedule,
         saveSchedule,
         loadBookingEnabled,
-        saveBookingEnabled
+        saveBookingEnabled,
+        hasAdminAccessKey,
+        saveAdminAccessKey,
+        verifyAdminAccessKey
     };
 })();
