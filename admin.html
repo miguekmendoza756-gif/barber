@@ -40,7 +40,13 @@
 
         /* Header */
         header {
-            background: linear-gradient(180deg, #1a1a1d 0%, var(--bg-main) 100%);
+            background:
+                repeating-linear-gradient(
+                    135deg,
+                    rgba(150, 148, 160, 0.12) 0 80px,
+                    transparent 80px 160px
+                ),
+                linear-gradient(180deg, #1a1a1d 0%, var(--bg-main) 100%);
             padding: 20px 16px 14px;
             border-bottom: 1px solid var(--border);
             display: flex;
@@ -66,7 +72,8 @@
         }
 
         .stats-badge {
-            background: var(--bg-card);
+            background: rgba(22, 22, 24, 0.4);
+            backdrop-filter: blur(5px);
             border: 1px solid var(--gold);
             padding: 6px 12px;
             border-radius: 20px;
@@ -116,7 +123,8 @@
             padding: 7px 12px;
             border: 1px solid currentColor;
             border-radius: 20px;
-            background: var(--bg-card);
+            background: rgba(22, 22, 24, 0.4);
+            backdrop-filter: blur(5px);
             font-size: 0.78rem;
             font-weight: 700;
             cursor: pointer;
@@ -138,7 +146,8 @@
             padding: 7px 10px;
             border: 1px solid var(--gold);
             border-radius: 20px;
-            background: var(--bg-card);
+            background: rgba(22, 22, 24, 0.4);
+            backdrop-filter: blur(5px);
             color: var(--gold);
             font-size: 0.78rem;
             font-weight: 700;
@@ -183,7 +192,13 @@
 
         /* Cards */
         .card {
-            background: var(--bg-card);
+            background:
+                repeating-linear-gradient(
+                    135deg,
+                    rgba(150, 148, 160, 0.12) 0 80px,
+                    transparent 80px 160px
+                ),
+                rgba(22, 22, 24, 0.9);
             border: 1px solid var(--border);
             border-left: 4px solid var(--gold);
             border-radius: 12px;
@@ -247,7 +262,7 @@
         .btn {
             flex: 1;
             padding: 8px 10px;
-            border: none;
+            border: 1px solid rgba(255, 255, 255, 0.1);
             border-radius: 8px;
             font-size: 0.82rem;
             font-weight: 600;
@@ -256,22 +271,23 @@
             align-items: center;
             justify-content: center;
             gap: 5px;
+            backdrop-filter: blur(5px);
         }
 
         .btn-edit {
-            background: var(--bg-input);
-            color: var(--text-main);
+            background: rgba(34, 34, 37, 0.25);
+            color: rgba(245, 245, 247, 0.82);
         }
 
         .btn-done {
-            background: var(--gold);
-            color: #000;
+            background: rgba(212, 175, 55, 0.5);
+            color: rgba(0, 0, 0, 0.8);
         }
 
         .btn-delete {
             flex: 0.35;
-            background: rgba(231, 76, 60, 0.15);
-            color: var(--red);
+            background: rgba(231, 76, 60, 0.14);
+            color: rgba(231, 76, 60, 0.8);
         }
 
         .service-actions .btn-delete {
@@ -302,7 +318,13 @@
             bottom: 0;
             left: 0;
             right: 0;
-            background: #121214;
+            background:
+                repeating-linear-gradient(
+                    135deg,
+                    rgba(150, 148, 160, 0.12) 0 80px,
+                    transparent 80px 160px
+                ),
+                #121214;
             border-top: 1px solid var(--border);
             display: flex;
             height: 65px;
