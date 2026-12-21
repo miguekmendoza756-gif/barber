@@ -595,7 +595,13 @@
                 </div>
                 <button class="booking-toggle" id="bookingToggle" type="button" onclick="togglePublicBookings()"></button>
                 <a class="admin-page-link" href="./inicio/index.html">Página informativa</a>
-                <button class="admin-page-link logout-button" type="button" onclick="logoutAdmin()">Cerrar sesión</button>
+                <button
+                    class="admin-page-link logout-button"
+                    type="button"
+                    onclick="closeAdminPage()"
+                    aria-label="Cerrar página sin cerrar la sesión">
+                    Cerrar página
+                </button>
             </div>
             <span class="booking-status" id="bookingStatus" role="status"></span>
         </div>
@@ -1165,9 +1171,11 @@
             publicBookingsEnabled = nextStatus;
             renderBookingToggle();
         }
-        function logoutAdmin() {
-            sessionStorage.removeItem(window.BarberServices.AUTH_SESSION_STORAGE_KEY);
-            window.location.replace('./admin-login.html');
+        function closeAdminPage() {
+            window.close();
+            if (!window.closed) {
+                window.location.replace('about:blank');
+            }
         }
         function saveSchedule() {
             const updatedSchedule = {
