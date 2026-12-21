@@ -407,7 +407,7 @@
                 type="button"
                 onclick="returnToAdmin()"
                 title="Acceso de administración"
-                aria-label="Volver a administración">
+                aria-label="Iniciar sesión como administrador">
                 🔒
             </button>
         </div>
@@ -511,24 +511,8 @@
         let selectedService = null;
         let bookingsEnabled = window.BarberServices.loadBookingEnabled();
 
-        async function returnToAdmin() {
-            if (!window.BarberServices.hasAdminAccessKey()) {
-                alert('Configura primero la clave desde Administración > Horario.');
-                return;
-            }
-            const password = prompt('Ingresa la clave de administración:');
-            if (password === null) return;
-            try {
-                if (!await window.BarberServices.verifyAdminAccessKey(password)) {
-                    alert('La clave es incorrecta.');
-                    return;
-                }
-            } catch (error) {
-                console.error('No se pudo verificar la clave de administración.', error);
-                alert('No se pudo verificar la clave en este navegador.');
-                return;
-            }
-            window.location.href = '../admin.html';
+        function returnToAdmin() {
+            window.location.href = '../admin-login.html';
         }
 
         function getLocalDateString(date = new Date()) {
