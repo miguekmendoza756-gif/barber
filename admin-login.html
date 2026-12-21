@@ -246,8 +246,8 @@
             <form class="login-form" id="loginForm">
                 <h2 class="form-heading">Iniciar sesión</h2>
                 <label class="field">
-                    <span>Correo electrónico</span>
-                    <input type="email" name="email" placeholder="Correo electrónico" autocomplete="email" required />
+                    <span>Correo electrónico (@gmail.com)</span>
+                    <input type="email" name="email" placeholder="admin@gmail.com" pattern="admin@gmail\.com" title="Escribe exactamente admin@gmail.com." autocomplete="email" required />
                 </label>
                 <div class="field">
                     <label for="loginPassword"><span>Contraseña</span></label>
@@ -271,8 +271,8 @@
                     <input type="text" name="name" placeholder="Nombre" autocomplete="name" required />
                 </label>
                 <label class="field">
-                    <span>Correo electrónico</span>
-                    <input type="email" name="email" placeholder="Correo electrónico" autocomplete="email" required />
+                    <span>Correo electrónico (@gmail.com)</span>
+                    <input type="email" name="email" placeholder="admin@gmail.com" pattern="admin@gmail\.com" title="Escribe exactamente admin@gmail.com." autocomplete="email" required />
                 </label>
                 <div class="field">
                     <label for="registerPassword"><span>Contraseña</span></label>
@@ -298,8 +298,8 @@
             <form class="login-form" id="resetForm" hidden>
                 <h2 class="form-heading">Cambiar clave</h2>
                 <label class="field">
-                    <span>Correo electrónico registrado</span>
-                    <input type="email" name="email" placeholder="Correo electrónico registrado" autocomplete="email" required />
+                    <span>Correo electrónico registrado (@gmail.com)</span>
+                    <input type="email" name="email" placeholder="admin@gmail.com" pattern="admin@gmail\.com" title="Escribe exactamente admin@gmail.com." autocomplete="email" required />
                 </label>
                 <div class="field">
                     <label for="resetPassword"><span>Nueva contraseña</span></label>
@@ -432,14 +432,9 @@
             const password = loginForm.elements.password.value;
 
             document.getElementById('loginMessage').textContent = '';
-            if (!/^[^\s@]+@gmail\.com$/.test(email)) {
-                document.getElementById('loginMessage').textContent =
-                    'Usa una dirección válida terminada en @gmail.com.';
-                return;
-            }
             if (email !== barberServices.ADMIN_EMAIL) {
                 document.getElementById('loginMessage').textContent =
-                    'Solo admin@gmail.com puede iniciar sesión en el panel.';
+                    'Escribe exactamente admin@gmail.com para iniciar sesión.';
                 return;
             }
 
@@ -476,12 +471,8 @@
             const message = document.getElementById('registerMessage');
 
             message.textContent = '';
-            if (!/^[^\s@]+@gmail\.com$/.test(email)) {
-                message.textContent = 'Usa una dirección válida terminada en @gmail.com.';
-                return;
-            }
             if (email !== barberServices.ADMIN_EMAIL) {
-                message.textContent = 'Solo admin@gmail.com puede registrar la cuenta de administrador.';
+                message.textContent = 'Escribe exactamente admin@gmail.com para registrar la cuenta de administrador.';
                 return;
             }
             if (password !== passwordConfirmation) {
@@ -528,12 +519,8 @@
             const message = document.getElementById('resetMessage');
 
             message.textContent = '';
-            if (!/^[^\s@]+@gmail\.com$/.test(email)) {
-                message.textContent = 'Usa una dirección válida terminada en @gmail.com.';
-                return;
-            }
             if (email !== barberServices.ADMIN_EMAIL) {
-                message.textContent = 'Solo se puede cambiar la clave de admin@gmail.com.';
+                message.textContent = 'Escribe exactamente admin@gmail.com para cambiar la clave.';
                 return;
             }
             if (password !== passwordConfirmation) {
