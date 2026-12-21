@@ -598,9 +598,9 @@
                 <button
                     class="admin-page-link logout-button"
                     type="button"
-                    onclick="closeAdminPage()"
-                    aria-label="Cerrar página sin cerrar la sesión">
-                    Cerrar página
+                    onclick="returnToAdminLogin()"
+                    aria-label="Volver al login sin cerrar la sesión">
+                    Volver al login
                 </button>
             </div>
             <span class="booking-status" id="bookingStatus" role="status"></span>
@@ -1171,11 +1171,8 @@
             publicBookingsEnabled = nextStatus;
             renderBookingToggle();
         }
-        function closeAdminPage() {
-            window.close();
-            if (!window.closed) {
-                window.location.replace('about:blank');
-            }
+        function returnToAdminLogin() {
+            window.location.replace('./admin-login.html');
         }
         function saveSchedule() {
             const updatedSchedule = {

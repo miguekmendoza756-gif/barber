@@ -334,7 +334,6 @@
         const registerForm = document.getElementById('registerForm');
         const resetForm = document.getElementById('resetForm');
         const barberServices = window.BarberServices;
-        const sessionEmail = sessionStorage.getItem(barberServices.AUTH_SESSION_STORAGE_KEY);
 
         document.querySelectorAll('[data-password-toggle]').forEach(button => {
             button.addEventListener('click', () => {
@@ -346,12 +345,6 @@
                 button.setAttribute('aria-pressed', String(isVisible));
             });
         });
-
-        if (sessionEmail === barberServices.ADMIN_EMAIL) {
-            window.location.replace('./admin.html');
-        } else if (sessionEmail) {
-            sessionStorage.removeItem(barberServices.AUTH_SESSION_STORAGE_KEY);
-        }
 
         function getAccounts() {
             const storedAccounts = localStorage.getItem(ACCOUNTS_STORAGE_KEY);
