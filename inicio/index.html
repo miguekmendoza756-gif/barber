@@ -27,72 +27,266 @@
         body {
             min-height: 100vh;
             margin: 0;
-            padding: 32px 16px 48px;
-            background: var(--bg) url("../joao-bg.png") center 8% / cover fixed no-repeat;
+            padding: 0;
+            background: var(--bg);
             color: var(--text);
             font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
         main {
-            width: min(100%, 760px);
-            margin: 0 auto;
+            width: 100%;
         }
 
-        header {
-            padding: 28px 20px;
+        .hero {
+            position: relative;
+            display: flex;
+            min-height: min(72vh, 620px);
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+            isolation: isolate;
+            padding: 100px 24px 70px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.45);
             text-align: center;
-            background: var(--card-pattern), var(--card);
-            border: 1px solid rgba(212, 175, 55, 0.45);
-            border-radius: 16px;
+        }
+
+        .hero::before,
+        .hero::after,
+        .services-section::before,
+        .services-section::after {
+            position: absolute;
+            inset: 0;
+            content: "";
+            pointer-events: none;
+        }
+
+        .hero::before {
+            z-index: -2;
+            background: url("../joao-bg.png") center 25% / cover no-repeat;
+            filter: grayscale(1) brightness(0.42) contrast(1.08);
+        }
+
+        .hero::after {
+            z-index: -1;
+            background:
+                linear-gradient(90deg, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.36) 48%, rgba(0, 0, 0, 0.95) 88%),
+                linear-gradient(0deg, #080809 0, rgba(8, 8, 9, 0.16) 36%, rgba(8, 8, 9, 0.72));
+        }
+
+        .site-nav {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            z-index: 2;
+            display: flex;
+            width: min(100%, 1160px);
+            min-height: 68px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 0 28px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            transform: translateX(-50%);
+        }
+
+        .nav-brand,
+        .nav-links a {
+            color: #eee9dc;
+            font-size: 0.72rem;
+            letter-spacing: 0.13em;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .nav-brand {
+            color: #dfc76d;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: clamp(16px, 4vw, 42px);
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus-visible {
+            color: var(--gold);
+        }
+
+        .nav-booking,
+        .hero-button {
+            display: inline-flex;
+            min-height: 42px;
+            align-items: center;
+            justify-content: center;
+            padding: 0 18px;
+            border: 1px solid rgba(212, 175, 55, 0.8);
+            color: #e2cb78;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .nav-booking:hover,
+        .hero-button:hover,
+        .nav-booking:focus-visible,
+        .hero-button:focus-visible {
+            background: var(--gold);
+            color: #0b0b0c;
+            outline: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            width: min(100%, 760px);
+            margin: 0 auto;
+            padding: 48px 28px 38px;
+        }
+
+        .hero-content::before {
+            position: absolute;
+            inset: 20px 6px 12px;
+            z-index: -1;
+            border: 1px solid rgba(212, 175, 55, 0.52);
+            clip-path: polygon(8% 0, 92% 0, 100% 12%, 100% 78%, 50% 100%, 0 78%, 0 12%);
+            content: "";
+        }
+
+        .hero-scissors {
+            width: 54px;
+            height: 54px;
+            margin: 0 auto 8px;
+            color: #d7c16e;
+        }
+
+        .hero-scissors svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.8;
+        }
+
+        .hero-kicker,
+        .section-kicker {
+            margin: 0 0 8px;
+            color: #d7c16e;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.26em;
+            text-transform: uppercase;
         }
 
         h1 {
             margin: 0;
-            color: var(--gold);
-            font-size: clamp(1.7rem, 6vw, 2.5rem);
+            color: #f0ede5;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(2.3rem, 8vw, 5rem);
+            font-weight: 500;
+            letter-spacing: 0.045em;
+            line-height: 1;
+            text-shadow: 0 3px 24px rgba(0, 0, 0, 0.8);
         }
 
         .tagline {
-            margin: 10px 0 0;
-            color: var(--muted);
-            letter-spacing: 1.5px;
-            font-size: 0.85rem;
+            margin: 12px 0 22px;
+            color: #e1d9c0;
+            letter-spacing: 0.18em;
+            font-size: 0.72rem;
+            text-transform: uppercase;
         }
 
-        h2 {
-            margin: 30px 0 14px;
-            font-size: 1.2rem;
+        main > section h2 {
+            margin: 0;
+            color: #f0ede5;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(1.5rem, 4vw, 2.1rem);
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .services-section {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            padding: 76px 24px 86px;
+            background: #080809;
+        }
+
+        .services-section::before {
+            z-index: -2;
+            background: url("../joao-bg.png") center 73% / cover no-repeat;
+            filter: grayscale(1) brightness(0.34) contrast(1.1);
+        }
+
+        .services-section::after {
+            z-index: -1;
+            background:
+                linear-gradient(90deg, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.72) 50%, rgba(0, 0, 0, 0.36)),
+                linear-gradient(0deg, #080809 0, transparent 22%, rgba(0, 0, 0, 0.2) 78%, #080809 100%);
+        }
+
+        .section-inner {
+            width: min(100%, 1060px);
+            margin: 0 auto;
+        }
+
+        .services-inner {
+            width: min(100%, 860px);
+            text-align: center;
+        }
+
+        .section-kicker {
+            margin-bottom: 7px;
+        }
+
+        .section-title {
+            margin-bottom: 30px;
         }
 
         .services {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-            gap: 12px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
         }
 
         .service {
             width: 100%;
             display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 16px;
-            padding: 16px;
-            background: var(--card-pattern), var(--card);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-left: 4px solid var(--gold);
-            border-radius: 12px;
-            color: var(--text);
+            min-height: 218px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 12px;
+            padding: 22px 18px 18px;
+            border: 1px solid rgba(212, 175, 55, 0.58);
+            border-radius: 0;
+            background: rgba(7, 7, 8, 0.84);
+            color: #f2efe7;
             font: inherit;
-            text-align: left;
+            text-align: center;
             cursor: pointer;
-            transition: transform 0.15s ease, border-color 0.15s ease;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
         }
 
         .service:hover,
         .service:focus-visible {
-            transform: translateY(-2px);
-            border-color: var(--gold);
-            outline: none;
+            transform: translateY(-3px);
+            border-color: #e4ca6b;
+            background: rgba(18, 17, 14, 0.94);
+            outline: 1px solid rgba(212, 175, 55, 0.3);
+            outline-offset: 3px;
         }
 
         .service:disabled {
@@ -102,55 +296,108 @@
 
         .service:disabled:hover {
             transform: none;
-            border-color: rgba(255, 255, 255, 0.1);
+            border-color: rgba(212, 175, 55, 0.35);
+        }
+
+        .service > div {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .service-icon {
+            display: block;
+            width: 36px;
+            height: 36px;
+            color: #d7c16e;
+        }
+
+        .service-icon svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.5;
         }
 
         .service h3 {
             margin: 0;
-            font-size: 0.98rem;
-            line-height: 1.4;
+            color: #e8dfc7;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 0.9rem;
+            letter-spacing: 0.055em;
+            line-height: 1.45;
+            text-transform: uppercase;
         }
 
         .duration {
-            margin: 8px 0 0;
-            color: var(--muted);
-            font-size: 0.85rem;
+            margin: 9px 0 0;
+            color: #b7b2a5;
+            font-size: 0.78rem;
+            letter-spacing: 0.04em;
         }
 
         .price {
             flex: 0 0 auto;
-            color: var(--gold);
+            padding-top: 10px;
+            border-top: 1px solid rgba(212, 175, 55, 0.35);
+            color: #e0c65e;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.05rem;
             font-weight: 700;
         }
 
+        .location-section {
+            padding: 72px 24px;
+            background: #111112;
+            border-top: 1px solid rgba(212, 175, 55, 0.25);
+        }
+
+        .location-inner {
+            text-align: center;
+        }
+
+        .location-inner h2 {
+            margin-bottom: 28px;
+        }
+
         .booking-closed-notice {
-            margin: 20px 0 0;
+            width: min(calc(100% - 40px), 1060px);
+            margin: 20px auto;
             padding: 14px 16px;
             border: 1px solid rgba(231, 76, 60, 0.55);
-            border-radius: 10px;
+            border-radius: 0;
             background: rgba(231, 76, 60, 0.12);
             color: var(--text);
         }
 
         .location-card {
             overflow: hidden;
-            background: var(--card-pattern), var(--card);
-            border: 1px solid rgba(212, 175, 55, 0.45);
-            border-radius: 12px;
+            background: #080809;
+            border: 1px solid rgba(212, 175, 55, 0.58);
+            border-radius: 0;
+            text-align: left;
         }
 
         .location-details {
-            padding: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 20px 24px;
         }
 
         .location-details p {
-            margin: 0 0 14px;
+            margin: 0;
             color: var(--muted);
         }
 
         .admin-access {
             display: flex;
-            justify-content: flex-end;
+            justify-content: center;
             margin-top: 12px;
         }
 
@@ -185,11 +432,141 @@
             align-items: center;
             justify-content: center;
             padding: 10px 16px;
-            border-radius: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.8);
+            border-radius: 0;
+            background: transparent;
+            color: #e0c65e;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .directions-button:hover,
+        .directions-button:focus-visible {
             background: var(--gold);
             color: #0b0b0c;
-            font-weight: 700;
-            text-decoration: none;
+            outline: none;
+        }
+
+        .site-footer {
+            padding: 20px;
+            background: #080809;
+            color: #8d887b;
+            font-size: 0.68rem;
+            letter-spacing: 0.16em;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 640px) {
+            .site-nav {
+                padding: 0 18px;
+            }
+
+            .nav-links {
+                gap: 14px;
+            }
+
+            .nav-links a {
+                font-size: 0.62rem;
+            }
+
+            .nav-booking {
+                padding: 0 12px;
+                font-size: 0.62rem;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .hero {
+                min-height: min(74vh, 560px);
+                padding: 84px 16px 52px;
+            }
+
+            .hero::before {
+                background-size: auto 180%;
+                background-position: left 25%;
+            }
+
+            .site-nav {
+                min-height: 60px;
+            }
+
+            .nav-brand {
+                font-size: 0.78rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content {
+                padding: 42px 18px 34px;
+            }
+
+            .hero-content::before {
+                inset: 18px 0 8px;
+            }
+
+            .hero-scissors {
+                width: 46px;
+                height: 46px;
+            }
+
+            .hero .tagline {
+                font-size: 0.64rem;
+                letter-spacing: 0.12em;
+            }
+
+            .services-section {
+                padding: 58px 18px 66px;
+            }
+
+            .services-section::before {
+                background-size: auto 160%;
+                background-position: left 40%;
+            }
+
+            .services {
+                gap: 12px;
+            }
+
+            .service {
+                min-height: 210px;
+                padding: 18px 12px 16px;
+            }
+
+            .service h3 {
+                font-size: 0.76rem;
+            }
+
+            .service .duration {
+                font-size: 0.69rem;
+            }
+
+            .location-section {
+                padding: 56px 18px;
+            }
+
+            .location-map {
+                height: 260px;
+            }
+
+            .location-details {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 14px;
+                padding: 18px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .services {
+                grid-template-columns: 1fr;
+            }
         }
 
         .modal-overlay {
@@ -221,8 +598,92 @@
             z-index: 20;
         }
 
+        .receipt-modal {
+            position: relative;
+            width: min(100%, 480px);
+            padding: 30px 28px 26px;
+            overflow: hidden auto;
+            border: 1px solid rgba(212, 175, 55, 0.8);
+            border-radius: 3px;
+            background:
+                linear-gradient(rgba(12, 12, 13, 0.18), rgba(12, 12, 13, 0.18)),
+                url("../receipt-background.svg") center / cover,
+                #111113;
+            box-shadow: inset 0 0 0 5px #111113, inset 0 0 0 6px rgba(212, 175, 55, 0.28);
+        }
+
+        .receipt-emblem {
+            position: relative;
+            z-index: 1;
+            height: 42px;
+            margin: -4px 0 4px;
+            color: #cdb86e;
+            text-align: center;
+        }
+
+        .receipt-emblem svg {
+            width: 170px;
+            height: 42px;
+            overflow: visible;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.7;
+        }
+
+        .receipt-modal::before {
+            position: absolute;
+            inset: 10px;
+            border: 1px dashed rgba(212, 175, 55, 0.32);
+            content: "";
+            pointer-events: none;
+        }
+
+        .receipt-modal .modal-header {
+            position: relative;
+            justify-content: center;
+            margin: 4px 0 22px;
+            text-align: center;
+        }
+
+        .receipt-modal .modal-header > div::before {
+            display: block;
+            margin-bottom: 9px;
+            color: #d7c27b;
+            content: "JOAO JM MURILLO · BARBER SHOP";
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+        }
+
+        .receipt-modal .modal-header h2 {
+            color: #d7c27b;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.35rem;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+        }
+
+        .receipt-modal .duration {
+            margin-top: 7px;
+            color: #c4bd9f;
+            letter-spacing: 0.08em;
+        }
+
+        .receipt-modal .close-button {
+            position: absolute;
+            top: -8px;
+            right: -9px;
+            z-index: 1;
+        }
+
         .receipt-details {
-            margin: 18px 0;
+            margin: 18px 0 20px;
+            padding: 10px 14px;
+            border: 1px solid rgba(212, 175, 55, 0.75);
+            background: rgba(0, 0, 0, 0.2);
         }
 
         .receipt-row {
@@ -230,16 +691,17 @@
             justify-content: space-between;
             gap: 12px;
             padding: 8px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px dotted rgba(212, 175, 55, 0.3);
         }
 
         .receipt-row span:first-child,
         .receipt-service {
-            color: var(--muted);
+            color: #c4bd9f;
         }
 
         .receipt-row strong {
             overflow-wrap: anywhere;
+            color: #f0ead8;
             text-align: right;
         }
 
@@ -249,6 +711,7 @@
             gap: 12px;
             padding: 8px 0;
             font-size: 0.88rem;
+            border-bottom: 1px dotted rgba(212, 175, 55, 0.3);
         }
 
         .receipt-service span:first-child {
@@ -258,6 +721,7 @@
 
         .receipt-service strong {
             flex: 0 0 auto;
+            color: #d7c27b;
         }
 
         .receipt-total {
@@ -271,7 +735,52 @@
         }
 
         .receipt-total strong {
-            color: var(--gold);
+            color: #d7c27b;
+        }
+
+        .receipt-modal .submit-button {
+            position: relative;
+            border: 1px solid rgba(212, 175, 55, 0.85);
+            border-radius: 2px;
+            background: rgba(212, 175, 55, 0.08);
+            color: #e0c96f;
+            font-family: Georgia, "Times New Roman", serif;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .receipt-modal .submit-button:hover,
+        .receipt-modal .submit-button:focus-visible {
+            background: rgba(212, 175, 55, 0.16);
+            outline: 1px solid rgba(212, 175, 55, 0.4);
+            outline-offset: 2px;
+        }
+
+        @media (max-width: 480px) {
+            .receipt-modal {
+                padding: 26px 20px 22px;
+            }
+
+            .receipt-emblem {
+                height: 38px;
+            }
+
+            .receipt-emblem svg {
+                height: 38px;
+            }
+
+            .receipt-details {
+                padding: 8px 10px;
+            }
+
+            .receipt-modal .modal-header > div::before {
+                font-size: 0.72rem;
+                letter-spacing: 0.12em;
+            }
+
+            .receipt-modal .modal-header h2 {
+                font-size: 1.15rem;
+            }
         }
 
         .modal-header {
@@ -285,6 +794,10 @@
         .modal-header h2 {
             margin: 0;
             color: var(--gold);
+            font-family: inherit;
+            font-size: 1.2rem;
+            letter-spacing: normal;
+            text-transform: none;
         }
 
         .close-button {
@@ -364,53 +877,81 @@
 </head>
 <body>
     <main>
-        <header>
-            <h1>💈 Joao JM Murillo</h1>
-            <p class="tagline">DIOS ES BUENO · BARBER STUDIO</p>
+        <header class="hero" id="home">
+            <nav class="site-nav" aria-label="Navegación principal">
+                <a class="nav-brand" href="#home">Joao JM Murillo</a>
+                <div class="nav-links">
+                    <a href="#services-section">Servicios</a>
+                    <a href="#location-section">Ubicación</a>
+                </div>
+                <a class="nav-booking" href="#services-section">Agendar cita</a>
+            </nav>
+            <div class="hero-content">
+                <div class="hero-scissors" aria-hidden="true">
+                    <svg viewBox="0 0 48 48">
+                        <circle cx="14" cy="35" r="6"></circle>
+                        <circle cx="34" cy="35" r="6"></circle>
+                        <path d="M18 31 39 5M30 31 9 5M19 30l20 12m-10-12L9 42"></path>
+                    </svg>
+                </div>
+                <p class="hero-kicker">Joao JM Murillo</p>
+                <h1>BARBER SHOP</h1>
+                <p class="tagline">DIOS ES BUENO · BARBER STUDIO</p>
+                <a class="hero-button" href="#services-section">Ver servicios</a>
+            </div>
         </header>
 
         <p class="booking-closed-notice" id="bookingAvailabilityNotice" role="status" hidden>
             Por el momento no estamos recibiendo citas. Puedes consultar nuevamente más tarde.
         </p>
 
-        <section aria-labelledby="services-title">
-            <h2 id="services-title">Servicios</h2>
-            <div class="services" id="servicesList"></div>
+        <section class="services-section" id="services-section" aria-labelledby="services-title">
+            <div class="section-inner services-inner">
+                <p class="section-kicker">Nuestra atención</p>
+                <h2 class="section-title" id="services-title">Servicios</h2>
+                <div class="services" id="servicesList"></div>
+            </div>
         </section>
 
-        <section aria-labelledby="location-title">
-            <h2 id="location-title">Encuéntranos</h2>
-            <div class="location-card">
-                <iframe
-                    class="location-map"
-                    src="https://maps.google.com/maps?q=-3.2575833%2C-79.9577222&z=17&output=embed"
-                    title="Ubicación de Joao JM Murillo en Google Maps"
-                    loading="lazy"
-                    referrerpolicy="no-referrer-when-downgrade">
-                </iframe>
-                <div class="location-details">
-                    <p>3°15'27.3"S, 79°57'27.8"W</p>
-                    <a
-                        class="directions-button"
-                        href="https://www.google.com/maps/dir/?api=1&destination=-3.2575833%2C-79.9577222"
-                        target="_blank"
-                        rel="noopener noreferrer">
-                        Cómo llegar
-                    </a>
+        <section class="location-section" id="location-section" aria-labelledby="location-title">
+            <div class="section-inner location-inner">
+                <p class="section-kicker">Visítanos</p>
+                <h2 id="location-title">Encuéntranos</h2>
+                <div class="location-card">
+                    <iframe
+                        class="location-map"
+                        src="https://maps.google.com/maps?q=-3.2575833%2C-79.9577222&z=17&output=embed"
+                        title="Ubicación de Joao JM Murillo en Google Maps"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                    <div class="location-details">
+                        <p>3°15'27.3"S, 79°57'27.8"W</p>
+                        <a
+                            class="directions-button"
+                            href="https://www.google.com/maps/dir/?api=1&destination=-3.2575833%2C-79.9577222"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Cómo llegar
+                        </a>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <div class="admin-access">
-            <button
-                class="admin-access-button"
-                type="button"
-                onclick="returnToAdmin()"
-                title="Acceso de administración"
-                aria-label="Volver a administración">
-                🔒
-            </button>
-        </div>
+        <footer class="site-footer">
+            <span>DIOS ES BUENO · BARBER STUDIO</span>
+            <div class="admin-access">
+                <button
+                    class="admin-access-button"
+                    type="button"
+                    onclick="returnToAdmin()"
+                    title="Acceso de administración"
+                    aria-label="Volver a administración">
+                    🔒
+                </button>
+            </div>
+        </footer>
 
     </main>
     <div class="modal-overlay" id="bookingModal" aria-hidden="true">
@@ -455,7 +996,17 @@
         </section>
     </div>
     <div class="modal-overlay receipt-overlay" id="receiptModal" aria-hidden="true">
-        <section class="booking-modal" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+        <section class="booking-modal receipt-modal" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+            <div class="receipt-emblem" aria-hidden="true">
+                <svg viewBox="0 0 220 54">
+                    <path d="m100 15-8-10 13 5 5-8 5 8 13-5-8 10v5h-20zM97 22h26"/>
+                    <path d="M45 31c9-8 19-8 28 0-9 7-19 7-28 0Zm102 0c9-8 19-8 28 0-9 7-19 7-28 0Z"/>
+                    <circle cx="91" cy="34" r="5"/>
+                    <circle cx="129" cy="34" r="5"/>
+                    <path d="m95 31 28-15m-28 20 28 13m-26-12 25-2m-5-19 4-5m-4 34 4 5"/>
+                    <path d="M109 37c-5 7-12 8-20 4 4-6 10-7 20-4Zm2 0c5 7 12 8 20 4-4-6-10-7-20-4Z"/>
+                </svg>
+            </div>
             <div class="modal-header">
                 <div>
                     <h2 id="receiptTitle">Comprobante de cita</h2>
@@ -488,6 +1039,7 @@
             servicesList.innerHTML = services.map(service => {
                 const price = Number.isInteger(service.price) ? service.price : service.price.toFixed(2);
                 return `<button class="service" type="button" onclick="openBookingModal(${service.id})" aria-label="Agendar ${escapeHtml(service.name)}" ${bookingsEnabled ? '' : 'disabled'}>
+                        <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="14" cy="35" r="6"></circle><circle cx="34" cy="35" r="6"></circle><path d="M18 31 39 5M30 31 9 5M19 30l20 12m-10-12L9 42"></path></svg></span>
                     <div>
                         <h3>${escapeHtml(service.name)}</h3>
                         <p class="duration">⏱️ ${escapeHtml(service.duration)}</p>
@@ -507,6 +1059,8 @@
         const bookingMessage = document.getElementById('bookingMessage');
         const submitButton = document.getElementById('submitBooking');
         const receiptModal = document.getElementById('receiptModal');
+        const receiptBackgroundImage = new Image();
+        receiptBackgroundImage.src = '../receipt-background.svg';
         let currentReceipt = null;
         let selectedService = null;
         let bookingsEnabled = window.BarberServices.loadBookingEnabled();
@@ -825,10 +1379,11 @@
             return lines;
         }
 
-        function downloadReceiptImage() {
+        async function downloadReceiptImage() {
             if (!currentReceipt) return;
 
             try {
+                await receiptBackgroundImage.decode();
                 const receipt = currentReceipt;
                 const width = 900;
                 const ratio = 2;
@@ -851,46 +1406,91 @@
                 rows.push(`Duracion total: ${receipt.durationMinutes} min`);
                 const textLines = rows.flatMap(row => wrapCanvasText(context, row, width - 112));
                 const lineHeight = 38;
-                const height = 250 + textLines.length * lineHeight + 105;
+                const height = 300 + textLines.length * lineHeight + 105;
                 canvas.width = width * ratio;
                 canvas.height = height * ratio;
                 context.scale(ratio, ratio);
 
-                context.fillStyle = '#111113';
+                context.drawImage(receiptBackgroundImage, 0, 0, width, height);
+                context.fillStyle = 'rgba(12, 12, 13, 0.18)';
                 context.fillRect(0, 0, width, height);
+                context.strokeStyle = 'rgba(212, 175, 55, 0.08)';
+                context.lineWidth = 1;
+                for (let x = -height; x < width; x += 34) {
+                    context.beginPath();
+                    context.moveTo(x, 0);
+                    context.lineTo(x + height, height);
+                    context.stroke();
+                }
                 context.strokeStyle = '#d4af37';
                 context.lineWidth = 2;
                 context.strokeRect(24, 24, width - 48, height - 48);
-                context.fillStyle = '#d4af37';
-                context.font = '700 34px Segoe UI, Arial, sans-serif';
-                context.fillText('Joao JM Murillo', 56, 82);
-                context.fillStyle = '#b7b7bd';
-                context.font = '500 18px Segoe UI, Arial, sans-serif';
-                context.fillText('DIOS ES BUENO · BARBER STUDIO', 56, 116);
-                context.fillStyle = '#f5f5f7';
-                context.font = '700 24px Segoe UI, Arial, sans-serif';
-                context.fillText('COMPROBANTE DE CITA', 56, 166);
-                context.strokeStyle = '#3a3a3e';
+                context.strokeStyle = 'rgba(212, 175, 55, 0.4)';
+                context.setLineDash([6, 8]);
+                context.strokeRect(38, 38, width - 76, height - 76);
+                context.setLineDash([]);
+                context.textAlign = 'center';
+                context.fillStyle = '#d7c27b';
+                context.font = '700 34px Georgia, Times New Roman, serif';
                 context.beginPath();
-                context.moveTo(56, 190);
-                context.lineTo(width - 56, 190);
+                context.moveTo(433, 49);
+                context.lineTo(422, 31);
+                context.lineTo(440, 38);
+                context.lineTo(450, 24);
+                context.lineTo(460, 38);
+                context.lineTo(478, 31);
+                context.lineTo(467, 49);
+                context.closePath();
+                context.strokeStyle = '#cdb86e';
+                context.lineWidth = 2;
+                context.stroke();
+                context.beginPath();
+                context.moveTo(440, 51);
+                context.lineTo(460, 51);
+                context.stroke();
+                context.beginPath();
+                context.moveTo(450, 62);
+                context.bezierCurveTo(438, 52, 424, 54, 419, 62);
+                context.bezierCurveTo(429, 69, 439, 68, 450, 62);
+                context.moveTo(450, 62);
+                context.bezierCurveTo(462, 52, 476, 54, 481, 62);
+                context.bezierCurveTo(471, 69, 461, 68, 450, 62);
+                context.stroke();
+                context.fillStyle = '#d7c27b';
+                context.fillText('JOAO JM MURILLO', width / 2, 105);
+                context.fillStyle = '#c4bd9f';
+                context.font = '500 18px Segoe UI, Arial, sans-serif';
+                context.fillText('DIOS ES BUENO · BARBER STUDIO', width / 2, 139);
+                context.fillStyle = '#d7c27b';
+                context.font = '700 25px Georgia, Times New Roman, serif';
+                context.fillText('COMPROBANTE DE CITA', width / 2, 189);
+                context.strokeStyle = '#d4af37';
+                context.beginPath();
+                context.moveTo(56, 213);
+                context.lineTo(width - 56, 213);
                 context.stroke();
 
-                context.fillStyle = '#f5f5f7';
+                const detailsTop = 240;
+                const detailsBottom = detailsTop + textLines.length * lineHeight + 24;
+                context.strokeStyle = 'rgba(212, 175, 55, 0.75)';
+                context.strokeRect(44, detailsTop, width - 88, detailsBottom - detailsTop);
+                context.textAlign = 'left';
+                context.fillStyle = '#e5dfce';
                 context.font = '500 22px Segoe UI, Arial, sans-serif';
-                let y = 232;
+                let y = detailsTop + 40;
                 textLines.forEach(line => {
-                    context.fillText(line, 56, y);
+                    context.fillText(line, 64, y);
                     y += lineHeight;
                 });
                 context.strokeStyle = '#d4af37';
                 context.beginPath();
-                context.moveTo(56, y + 4);
-                context.lineTo(width - 56, y + 4);
+                context.moveTo(56, detailsBottom + 24);
+                context.lineTo(width - 56, detailsBottom + 24);
                 context.stroke();
                 context.fillStyle = '#d4af37';
-                context.font = '700 30px Segoe UI, Arial, sans-serif';
-                context.fillText(`TOTAL: $${receipt.total.toFixed(2)}`, 56, y + 52);
+                context.font = '700 30px Georgia, Times New Roman, serif';
+                context.textAlign = 'center';
+                context.fillText(`TOTAL: $${receipt.total.toFixed(2)}`, width / 2, detailsBottom + 76);
 
                 const link = document.createElement('a');
                 const filename = receipt.client.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'cliente';
