@@ -10,13 +10,13 @@
             --bg-main: #0b0b0c;
             --bg-card: #161618;
             --bg-input: #222225;
-            --gold: #d4af37;
-            --gold-hover: #b8952b;
-            --text-main: #f5f5f7;
-            --text-muted: #9a9aa1;
-            --green: #2ecc71;
-            --red: #e74c3c;
-            --border: #2c2c30;
+            --gold: #bba66e;
+            --gold-hover: #a38f5b;
+            --text-main: #e9e5db;
+            --text-muted: #a7a49b;
+            --green: #78a88a;
+            --red: #c47b74;
+            --border: #35343a;
         }
 
         * {
@@ -47,7 +47,7 @@
                     transparent 80px 160px
                 ),
                 linear-gradient(180deg, #1a1a1d 0%, var(--bg-main) 100%);
-            padding: 20px 16px 14px;
+            padding: 12px 16px 8px;
             border-bottom: 1px solid var(--border);
             display: flex;
             justify-content: space-between;
@@ -65,6 +65,20 @@
             text-transform: uppercase;
         }
 
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .brand-logo {
+            display: block;
+            width: 42px;
+            height: 64px;
+            flex: 0 0 auto;
+            object-fit: contain;
+        }
+
         .brand p {
             font-size: 0.75rem;
             color: var(--text-muted);
@@ -75,7 +89,7 @@
             background: rgba(22, 22, 24, 0.4);
             backdrop-filter: blur(5px);
             border: 1px solid var(--gold);
-            padding: 6px 12px;
+            padding: 4px 10px;
             border-radius: 20px;
             text-align: right;
         }
@@ -95,7 +109,7 @@
             display: flex;
             flex-direction: column;
             align-items: flex-end;
-            gap: 4px;
+            gap: 2px;
             flex: 0 0 auto;
         }
 
@@ -119,13 +133,13 @@
         }
 
         .booking-toggle {
-            min-height: 36px;
-            padding: 7px 12px;
+            min-height: 32px;
+            padding: 5px 10px;
             border: 1px solid currentColor;
             border-radius: 20px;
             background: rgba(22, 22, 24, 0.4);
             backdrop-filter: blur(5px);
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             font-weight: 700;
             cursor: pointer;
         }
@@ -140,16 +154,16 @@
 
         .admin-page-link {
             display: inline-flex;
-            min-height: 36px;
+            min-height: 32px;
             align-items: center;
             justify-content: center;
-            padding: 7px 10px;
+            padding: 5px 8px;
             border: 1px solid var(--gold);
             border-radius: 20px;
             background: rgba(22, 22, 24, 0.4);
             backdrop-filter: blur(5px);
             color: var(--gold);
-            font-size: 0.78rem;
+            font-size: 0.75rem;
             font-weight: 700;
             text-decoration: none;
             white-space: nowrap;
@@ -551,6 +565,248 @@
             flex: 0 0 auto;
         }
 
+        body {
+            position: relative;
+            isolation: isolate;
+            background: #080809;
+        }
+
+        body::before {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: url('./joao-bg.png') right top / 130% auto no-repeat;
+            content: "";
+            filter: grayscale(1) brightness(0.25);
+            opacity: 0.72;
+            pointer-events: none;
+        }
+
+        header {
+            background: rgba(8, 8, 9, 0.94);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(187, 166, 110, 0.28);
+        }
+
+        .brand h1 {
+            color: var(--gold);
+            font-family: Georgia, "Times New Roman", serif;
+            letter-spacing: 0.08em;
+        }
+
+        .brand p {
+            color: #b7b2a5;
+            letter-spacing: 0.14em;
+        }
+
+        .stats-badge,
+        .booking-toggle,
+        .admin-page-link {
+            border-radius: 0;
+            background: rgba(8, 8, 9, 0.7);
+        }
+
+        .stats-badge {
+            border-color: rgba(187, 166, 110, 0.48);
+        }
+
+        .booking-toggle,
+        .admin-page-link {
+            min-height: 32px;
+            padding-top: 5px;
+            padding-bottom: 5px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 0.72rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .admin-page-link {
+            color: var(--gold);
+        }
+
+        .container {
+            max-width: 780px;
+            padding: 22px 18px;
+        }
+
+        .section-title {
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(187, 166, 110, 0.3);
+            color: #d9d3c4;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.08rem;
+            font-weight: 500;
+            letter-spacing: 0.055em;
+            text-transform: uppercase;
+        }
+
+        .count-pill {
+            border: 1px solid rgba(187, 166, 110, 0.42);
+            border-radius: 0;
+            background: rgba(187, 166, 110, 0.06);
+            color: var(--gold);
+        }
+
+        .card {
+            border: 1px solid rgba(187, 166, 110, 0.27);
+            border-left: 2px solid rgba(187, 166, 110, 0.56);
+            border-radius: 0;
+            background: rgba(8, 8, 9, 0.94);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.2);
+        }
+
+        .card.completed {
+            border-color: rgba(46, 204, 113, 0.35);
+            border-left-color: var(--green);
+        }
+
+        .client-name {
+            color: #e4dfd4;
+            font-family: Georgia, "Times New Roman", serif;
+            letter-spacing: 0.025em;
+        }
+
+        .service-tag {
+            border-radius: 0;
+            background: rgba(187, 166, 110, 0.08);
+            color: var(--gold);
+        }
+
+        .price-tag {
+            color: var(--gold);
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        .actions {
+            border-top-color: rgba(187, 166, 110, 0.18);
+        }
+
+        .btn {
+            border-radius: 0;
+            transition: background 0.18s ease, border-color 0.18s ease;
+        }
+
+        .btn-edit {
+            border-color: rgba(187, 166, 110, 0.32);
+            background: rgba(8, 8, 9, 0.7);
+            color: #d9d3c4;
+        }
+
+        .btn-edit:hover,
+        .btn-edit:focus-visible {
+            border-color: var(--gold);
+            background: rgba(187, 166, 110, 0.09);
+            outline: none;
+        }
+
+        .btn-done {
+            border-color: var(--gold);
+            background: rgba(187, 166, 110, 0.72);
+            color: #0b0b0c;
+        }
+
+        .btn-delete {
+            border-color: rgba(196, 123, 116, 0.38);
+            background: rgba(196, 123, 116, 0.08);
+        }
+
+        .fab {
+            border: 1px solid var(--gold);
+            background: var(--gold);
+            box-shadow: 0 4px 18px rgba(187, 166, 110, 0.2);
+        }
+
+        nav {
+            background: rgba(8, 8, 9, 0.96);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(187, 166, 110, 0.28);
+        }
+
+        nav button.active {
+            color: var(--gold);
+        }
+
+        .modal-overlay {
+            background: rgba(0, 0, 0, 0.84);
+        }
+
+        .modal {
+            border-radius: 0;
+            background: #111112;
+            box-shadow: inset 0 0 0 5px #111112, inset 0 0 0 6px rgba(187, 166, 110, 0.17);
+        }
+
+        .modal h2 {
+            color: var(--gold);
+            font-family: Georgia, "Times New Roman", serif;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .form-group input,
+        .form-group select,
+        .booking-search input {
+            border-radius: 0;
+            border-color: rgba(187, 166, 110, 0.24);
+            background: rgba(8, 8, 9, 0.86);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .booking-search input:focus {
+            border-color: var(--gold);
+            outline: 1px solid rgba(187, 166, 110, 0.17);
+        }
+
+        .statistics-card,
+        .daily-stat-row,
+        .week-day {
+            border-color: rgba(187, 166, 110, 0.26);
+            border-radius: 0;
+            background: rgba(8, 8, 9, 0.94);
+        }
+
+        .statistics-card strong,
+        .daily-stat-row strong {
+            color: var(--gold);
+        }
+
+        .empty-state {
+            border: 1px dashed rgba(212, 175, 55, 0.35);
+            background: rgba(8, 8, 9, 0.65);
+        }
+
+        @media (max-width: 480px) {
+            .header-controls-row {
+                flex-wrap: wrap;
+            }
+
+            .brand-logo {
+                width: 38px;
+                height: 58px;
+            }
+
+            .brand h1 {
+                font-size: 1rem;
+                letter-spacing: 0.04em;
+            }
+
+            .brand p {
+                font-size: 0.62rem;
+                letter-spacing: 0.1em;
+            }
+
+            .container {
+                padding: 18px 14px;
+            }
+
+            body::before {
+                background-size: auto 150%;
+                background-position: center top;
+            }
+        }
+
     </style>
 </head>
 
@@ -558,8 +814,11 @@
 
     <header>
         <div class="brand">
-            <h1>💈 Joao JM Murillo</h1>
-            <p>DIOS ES BUENO · BARBER STUDIO</p>
+            <img class="brand-logo" src="./joao-barber-mark.png" alt="Dibujo de barbería en rojo, negro y plateado" />
+            <div>
+                <h1>Joao JM Murillo</h1>
+                <p>DIOS ES BUENO · BARBER STUDIO</p>
+            </div>
         </div>
         <div class="header-actions">
             <div class="header-controls-row">
@@ -583,7 +842,7 @@
         <!-- VISTA 1: INICIO (CITAS PENDIENTES) -->
         <section id="view-pending" class="view active">
             <div class="section-title">
-                <span>✂️ Próximos Clientes (En cola)</span>
+                <span> Próximos Clientes (En cola)</span>
                 <span class="count-pill" id="pendingCount">0</span>
             </div>
             <div id="pendingList"></div>

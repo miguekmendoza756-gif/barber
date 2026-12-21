@@ -40,12 +40,12 @@
         .hero {
             position: relative;
             display: flex;
-            min-height: min(72vh, 620px);
+            min-height: min(64vh, 540px);
             flex-direction: column;
             justify-content: center;
             overflow: hidden;
             isolation: isolate;
-            padding: 100px 24px 70px;
+            padding: 88px 24px 48px;
             border-bottom: 1px solid rgba(212, 175, 55, 0.45);
             text-align: center;
         }
@@ -99,11 +99,22 @@
         }
 
         .nav-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             color: #dfc76d;
             font-family: Georgia, "Times New Roman", serif;
             font-size: 0.9rem;
             font-weight: 700;
             white-space: nowrap;
+        }
+
+        .nav-brand-logo {
+            display: block;
+            width: 36px;
+            height: 54px;
+            flex: 0 0 auto;
+            object-fit: contain;
         }
 
         .nav-links {
@@ -148,7 +159,7 @@
             z-index: 1;
             width: min(100%, 760px);
             margin: 0 auto;
-            padding: 48px 28px 38px;
+            padding: 38px 28px 28px;
         }
 
         .hero-content::before {
@@ -199,7 +210,7 @@
         }
 
         .tagline {
-            margin: 12px 0 22px;
+            margin: 12px 0 16px;
             color: #e1d9c0;
             letter-spacing: 0.18em;
             font-size: 0.72rem;
@@ -299,6 +310,57 @@
             border-color: rgba(212, 175, 55, 0.35);
         }
 
+        .service-with-photo {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            --service-photo: url("../service-card-background.png");
+            background: transparent;
+        }
+
+        .service-kids-photo {
+            --service-photo: url("../service-card-kids-background.png");
+        }
+
+        .service-facial-photo {
+            --service-photo: url("../service-card-facial-background.png");
+        }
+
+        .service-beard-photo {
+            --service-photo: url("../service-card-beard-background.png");
+        }
+
+        .service-mask-photo {
+            --service-photo: url("../service-card-mask-background.png");
+        }
+
+        .service-vip-photo {
+            --service-photo: url("../service-card-vip-background.png");
+        }
+
+        .service-with-photo::before {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background:
+                linear-gradient(rgba(7, 7, 8, 0.5), rgba(7, 7, 8, 0.72)),
+                var(--service-photo) center / cover no-repeat;
+            content: "";
+            pointer-events: none;
+            transition: filter 0.2s ease;
+        }
+
+        .service-with-photo:hover,
+        .service-with-photo:focus-visible,
+        .service-with-photo:disabled:hover {
+            background: transparent;
+        }
+
+        .service-with-photo:hover::before,
+        .service-with-photo:focus-visible::before {
+            filter: brightness(1.08);
+        }
+
         .service > div {
             display: flex;
             flex: 1;
@@ -387,12 +449,13 @@
             align-items: center;
             justify-content: space-between;
             gap: 20px;
-            padding: 20px 24px;
+            padding: 26px 32px;
         }
 
         .location-details p {
             margin: 0;
             color: var(--muted);
+            font-size: 1.1rem;
         }
 
         .admin-access {
@@ -422,16 +485,17 @@
         .location-map {
             display: block;
             width: 100%;
-            height: 300px;
+            height: clamp(300px, 55vw, 420px);
             border: 0;
+            filter: invert(1) hue-rotate(180deg) brightness(1.1) contrast(0.9);
         }
 
         .directions-button {
             display: inline-flex;
-            min-height: 44px;
+            min-height: 60px;
             align-items: center;
             justify-content: center;
-            padding: 10px 16px;
+            padding: 12px 22px;
             border: 1px solid rgba(212, 175, 55, 0.8);
             border-radius: 0;
             background: transparent;
@@ -482,8 +546,8 @@
 
         @media (max-width: 520px) {
             .hero {
-                min-height: min(74vh, 560px);
-                padding: 84px 16px 52px;
+                min-height: min(64vh, 500px);
+                padding: 76px 16px 38px;
             }
 
             .hero::before {
@@ -499,12 +563,17 @@
                 font-size: 0.78rem;
             }
 
+            .nav-brand-logo {
+                width: 28px;
+                height: 42px;
+            }
+
             .nav-links {
                 display: none;
             }
 
             .hero-content {
-                padding: 42px 18px 34px;
+                padding: 34px 18px 24px;
             }
 
             .hero-content::before {
@@ -879,7 +948,10 @@
     <main>
         <header class="hero" id="home">
             <nav class="site-nav" aria-label="Navegación principal">
-                <a class="nav-brand" href="#home">Joao JM Murillo</a>
+                <a class="nav-brand" href="#home">
+                    <img class="nav-brand-logo" src="../joao-barber-mark.png" alt="" />
+                    <span>Joao JM Murillo</span>
+                </a>
                 <div class="nav-links">
                     <a href="#services-section">Servicios</a>
                     <a href="#location-section">Ubicación</a>
@@ -1038,7 +1110,20 @@
             document.getElementById('bookingAvailabilityNotice').hidden = bookingsEnabled;
             servicesList.innerHTML = services.map(service => {
                 const price = Number.isInteger(service.price) ? service.price : service.price.toFixed(2);
-                return `<button class="service" type="button" onclick="openBookingModal(${service.id})" aria-label="Agendar ${escapeHtml(service.name)}" ${bookingsEnabled ? '' : 'disabled'}>
+                const photoClass = service.id === 1
+                    ? ' service-with-photo'
+                    : service.id === 2
+                        ? ' service-with-photo service-kids-photo'
+                        : service.id === 3
+                            ? ' service-with-photo service-facial-photo'
+                            : service.id === 4
+                                ? ' service-with-photo service-beard-photo'
+                                : service.id === 5
+                                    ? ' service-with-photo service-mask-photo'
+                                        : service.id === 6
+                                            ? ' service-with-photo service-vip-photo'
+                                            : '';
+                return `<button class="service${photoClass}" type="button" onclick="openBookingModal(${service.id})" aria-label="Agendar ${escapeHtml(service.name)}" ${bookingsEnabled ? '' : 'disabled'}>
                         <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="14" cy="35" r="6"></circle><circle cx="34" cy="35" r="6"></circle><path d="M18 31 39 5M30 31 9 5M19 30l20 12m-10-12L9 42"></path></svg></span>
                     <div>
                         <h3>${escapeHtml(service.name)}</h3>
