@@ -118,6 +118,7 @@
 
         .header-controls-row {
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
             gap: 8px;
         }
@@ -170,6 +171,14 @@
             font-weight: 700;
             text-decoration: none;
             white-space: nowrap;
+        }
+
+        .logout-button {
+            color: var(--red);
+            font: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
         }
 
         @media (max-width: 480px) {
@@ -586,6 +595,7 @@
                 </div>
                 <button class="booking-toggle" id="bookingToggle" type="button" onclick="togglePublicBookings()"></button>
                 <a class="admin-page-link" href="./inicio/index.html">Página informativa</a>
+                <button class="admin-page-link logout-button" type="button" onclick="logoutAdmin()">Cerrar sesión</button>
             </div>
             <span class="booking-status" id="bookingStatus" role="status"></span>
         </div>
@@ -1154,6 +1164,10 @@
             }
             publicBookingsEnabled = nextStatus;
             renderBookingToggle();
+        }
+        function logoutAdmin() {
+            sessionStorage.removeItem(window.BarberServices.AUTH_SESSION_STORAGE_KEY);
+            window.location.replace('./admin-login.html');
         }
         function saveSchedule() {
             const updatedSchedule = {
