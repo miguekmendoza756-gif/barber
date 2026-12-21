@@ -5,24 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0b0b0c" />
     <title>Joao JM Murillo - Barber Studio</title>
-    <script src="../services.js"></script>
-    <script>
-        if (sessionStorage.getItem(window.BarberServices.AUTH_SESSION_STORAGE_KEY)
-            !== window.BarberServices.ADMIN_EMAIL) {
-            window.location.replace('../admin-login.html');
-        } else {
-            document.documentElement.classList.add('admin-authorized');
-        }
-    </script>
     <style>
-        html {
-            visibility: hidden;
-        }
-
-        html.admin-authorized {
-            visibility: visible;
-        }
-
         :root {
             color-scheme: dark;
             --bg: #0b0b0c;
@@ -485,6 +468,7 @@
             <button class="submit-button" type="button" onclick="downloadReceiptImage()">Guardar comprobante como imagen</button>
         </section>
     </div>
+    <script src="../services.js"></script>
     <script>
         const servicesList = document.getElementById('servicesList');
 
