@@ -4,25 +4,8 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Barber Shop João - Administración</title>
-    <script src="./services.js"></script>
-    <script>
-        if (sessionStorage.getItem(window.BarberServices.AUTH_SESSION_STORAGE_KEY)
-            !== window.BarberServices.ADMIN_EMAIL) {
-            window.location.replace('./index.html');
-        } else {
-            document.documentElement.classList.add('admin-authorized');
-        }
-    </script>
+    <title>Joao JM Murillo - Administración</title>
     <style>
-        html {
-            visibility: hidden;
-        }
-
-        html.admin-authorized {
-            visibility: visible;
-        }
-
         :root {
             --bg-main: #0b0b0c;
             --bg-card: #161618;
@@ -118,7 +101,6 @@
 
         .header-controls-row {
             display: flex;
-            flex-wrap: wrap;
             align-items: center;
             gap: 8px;
         }
@@ -171,14 +153,6 @@
             font-weight: 700;
             text-decoration: none;
             white-space: nowrap;
-        }
-
-        .logout-button {
-            color: var(--red);
-            font: inherit;
-            font-size: 0.78rem;
-            font-weight: 700;
-            cursor: pointer;
         }
 
         @media (max-width: 480px) {
@@ -595,13 +569,6 @@
                 </div>
                 <button class="booking-toggle" id="bookingToggle" type="button" onclick="togglePublicBookings()"></button>
                 <a class="admin-page-link" href="./inicio/index.html">Página informativa</a>
-                <button
-                    class="admin-page-link logout-button"
-                    type="button"
-                    onclick="returnToAdminLogin()"
-                    aria-label="Volver al login sin cerrar la sesión">
-                    Volver al login
-                </button>
             </div>
             <span class="booking-status" id="bookingStatus" role="status"></span>
         </div>
@@ -711,6 +678,9 @@
                 </div>
                 <button class="btn btn-done" onclick="saveSchedule()">Guardar horario</button>
             </div>
+            <p class="statistics-note">Configura la clave que pedirá el botón pequeño de acceso en la página pública. Es una barrera sencilla, no una protección segura.</p>
+            <button class="btn btn-edit" type="button" onclick="configureAdminAccessKey()">🔒 Configurar o cambiar clave</button>
+            <p class="statistics-note" id="adminAccessKeyStatus" role="status"></p>
         </section>
     </div>
 
@@ -812,6 +782,7 @@
         </div>
     </div>
 
+    <script src="./services.js"></script>
     <script>
         let SERVICES = window.BarberServices.load();
         let schedule = window.BarberServices.loadSchedule();
@@ -1171,9 +1142,6 @@
             publicBookingsEnabled = nextStatus;
             renderBookingToggle();
         }
-        function returnToAdminLogin() {
-            window.location.replace('./admin-login.html');
-        }
         function saveSchedule() {
             const updatedSchedule = {
                 openDays: [...document.querySelectorAll('input[name="openDay"]:checked')]
@@ -1198,6 +1166,46 @@
             }
             schedule = updatedSchedule;
             alert('Horario actualizado. Ya está disponible para las citas.');
+        }
+        function renderAdminAccessKeyStatus() {
+            document.getElementById('adminAccessKeyStatus').textContent =
+                window.BarberServices.hasAdminAccessKey()
+                    ? 'Hay una clave configurada en este navegador.'
+                    : 'Todavía no hay una clave configurada.';
+        }
+        async function configureAdminAccessKey() {
+            if (window.BarberServices.hasAdminAccessKey()) {
+                const currentPassword = prompt('Ingresa la clave actual:');
+                if (currentPassword === null) return;
+                try {
+                    if (!await window.BarberServices.verifyAdminAccessKey(currentPassword)) {
+                        alert('La clave actual es incorrecta.');
+                        return;
+                    }
+                } catch (error) {
+                    console.error('No se pudo verificar la clave actual.', error);
+                    alert('No se pudo verificar la clave en este navegador.');
+                    return;
+                }
+            }
+
+            const password = prompt('Crea una clave de al menos 6 caracteres:');
+            if (password === null) return;
+            const confirmation = prompt('Escribe la clave nuevamente para confirmarla:');
+            if (confirmation === null) return;
+            if (password.trim() !== confirmation.trim()) {
+                alert('Las claves no coinciden.');
+                return;
+            }
+            try {
+                await window.BarberServices.saveAdminAccessKey(password);
+            } catch (error) {
+                console.error('No se pudo guardar la clave de acceso.', error);
+                alert(error.message || 'No se pudo guardar la clave en este navegador.');
+                return;
+            }
+            renderAdminAccessKeyStatus();
+            alert('Clave configurada para el botón de acceso de la página pública.');
         }
         function saveService() {
             const idValue = document.getElementById('serviceEditId').value;
@@ -1334,6 +1342,7 @@
         });
         renderSchedule();
         renderBookingToggle();
+        renderAdminAccessKeyStatus();
         renderAll();
         setInterval(renderDailyRevenue, 60_000);
     </script>
